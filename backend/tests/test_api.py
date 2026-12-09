@@ -33,7 +33,9 @@ def test_upload_rejects_path_traversal(client):
     response = client.post("/datasets/validate", files=[("files", ("../manifest.json", b"{}")), ("files", ("signal.txt", b"1"))])
     assert response.status_code == 422
 
-def test_real_validation_code_synthetic_fixture(client, synthetic_dataset):
+def test_real_validation_code_synthetic_fixture(client, synthetic_dataset, config, monkeypatch):
+    # Short recordings are permitted only by this explicit synthetic-test override.
+    monkeypatch.setattr(main, "read_config", lambda: config)
     files = [("files", (p.name, p.read_bytes())) for p in synthetic_dataset.iterdir()]
     response = client.post("/datasets/validate", files=files)
     assert response.status_code == 200, response.text
