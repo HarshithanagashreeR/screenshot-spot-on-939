@@ -27,6 +27,7 @@ import {
   apiRequest,
   modelCatalog,
   validateServiceUrl,
+  type DatasetStatus,
   type Experiment,
   type ResearchConfig,
   type Validation,
@@ -162,15 +163,10 @@ export function ResearchWorkspace() {
       if (health.service !== "QuantumMind" || health.status !== "ok")
         throw new Error("This address is not a healthy QuantumMind research service.");
       const history = await apiRequest<Experiment[]>(url, "/experiments");
-      const response = await fetch(`${url}/datasets/validation`, {
-        signal: AbortSignal.timeout(30000),
-      });
-      if (!response.ok && response.status !== 404)
-        throw new Error("Could not read dataset validation status.");
-      const dataset = response.ok ? ((await response.json()) as Validation) : null;
+      const status = await apiRequest<DatasetStatus>(url, "/datasets/status");
       setBase(url);
       setExperiments(history);
-      setValidation(dataset);
+      setValidation(status.available ? (status.report ?? null) : null);
       setModal(afterConnect ? "upload" : null);
       setNotice("Research service connected. Results are read directly from the service.");
     } catch (err) {
@@ -186,19 +182,39 @@ export function ResearchWorkspace() {
     setBusy(true);
     setError("");
     try {
-      if (!files.some((f) => f.name === "manifest.json") || files.length < 2)
-        throw new Error("Select manifest.json together with the real EEG recording files.");
+      const originalZip = files.length === 1 && files[0]?.name.toLowerCase().endsWith(".zip");
+      if (!originalZip && (!files.some((f) => f.name === "manifest.json") || files.length < 2))
+        throw new Error("Select the original STEW ZIP, or manifest.json with all numeric recordings.");
       const form = new FormData();
-      files.forEach((file) => form.append("files", file));
-      const report = await apiRequest<Validation>(base, "/datasets/validate", {
-        method: "POST",
-        body: form,
-      });
+      let report: Validation;
+      if (originalZip) {
+        form.append("archive", files[0] as File);
+        report = await apiRequest<Validation>(
+          base,
+          "/datasets/import",
+          {
+            method: "POST",
+            body: form,
+          },
+          180000,
+        );
+      } else {
+        files.forEach((file) => form.append("files", file));
+        report = await apiRequest<Validation>(
+          base,
+          "/datasets/validate",
+          {
+            method: "POST",
+            body: form,
+          },
+          180000,
+        );
+      }
       setValidation(report);
       setModal(null);
       setView("dataset");
       setNotice(
-        `Validated ${report.subject_count} subjects and ${report.epochs.toLocaleString()} real EEG epochs.`,
+        `Validated ${report.subject_count} subjects and ${report.recording_count ?? report.recordings.length} real EEG recordings. No training started.`,
       );
     } catch (err) {
       setError(errorMessage(err));
@@ -486,16 +502,16 @@ export function ResearchWorkspace() {
             ) : (
               <form onSubmit={(event) => void upload(event)}>
                 <p className="field-note">
-                  Select <span className="mono">manifest.json</span> and all original numeric EEG
-                  recordings together. The service checks file integrity, subject IDs, labels,
-                  channels, and epoch counts.
+                  Select the original <span className="mono">STEW_Dataset.zip</span>, or a custom
+                  <span className="mono"> manifest.json</span> with all numeric recordings. The service
+                  verifies ratings, subject IDs, conditions, dimensions, and SHA-256 hashes without training.
                 </p>
                 <input
                   ref={fileRef}
                   className="hidden"
                   aria-label="STEW dataset files"
                   type="file"
-                  accept=".json,.txt,.csv"
+                  accept=".zip,.json,.txt,.csv"
                   multiple
                   onChange={(event) => setFiles(Array.from(event.target.files ?? []))}
                 />
@@ -506,7 +522,7 @@ export function ResearchWorkspace() {
                   onClick={() => fileRef.current?.click()}
                 >
                   <Upload />
-                  {files.length ? `${files.length} files selected` : "Select dataset files"}
+                  {files.length ? `${files.length} files selected` : "Select STEW ZIP or dataset files"}
                 </Button>
                 <div className="max-h-32 overflow-y-auto">
                   {files.map((file) => (

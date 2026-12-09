@@ -14,6 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from backend.data.stew import load_dataset
+from backend.data.stew_import import DatasetImportError, MAX_ARCHIVE_BYTES, import_stew_archive
 from backend.training.protocol import read_config, validate_config, MODELS
 from backend.training.engine import execute, write_json
 from backend.training.checkpoints import predict_checkpoint
@@ -76,6 +77,46 @@ def validation_status():
         raise HTTPException(404, "No dataset validated")
     record = json.loads(path.read_text())
     return record["report"]
+
+@app.get("/datasets/status")
+def dataset_status():
+    path = get_root() / "active-dataset.json"
+    if not path.is_file():
+        return {"available": False, "message": "No STEW dataset imported", "training_started": False}
+    record = json.loads(path.read_text())
+    folder = Path(record["folder"])
+    if not folder.is_dir() or not (folder / "manifest.json").is_file():
+        return {"available": False, "message": "The active dataset is unavailable; import it again", "training_started": False}
+    return {"available": True, "dataset_id": folder.name, "report": record["report"], "message": "Validated STEW dataset available", "training_started": False}
+
+@app.post("/datasets/import")
+async def import_dataset(archive: UploadFile = File(...)):
+    if RUN_LOCK.locked():
+        raise HTTPException(409, "Dataset import disabled during an active experiment")
+    if not (archive.filename or "").lower().endswith(".zip"):
+        raise HTTPException(422, "Upload the original STEW_Dataset.zip archive")
+    temporary = get_root() / f".stew-upload-{uuid.uuid4()}.zip"
+    folder = get_root() / "datasets" / str(uuid.uuid4())
+    size = 0
+    try:
+        with temporary.open("xb") as dest:
+            while chunk := await archive.read(1024 * 1024):
+                size += len(chunk)
+                if size > MAX_ARCHIVE_BYTES:
+                    raise DatasetImportError("ZIP exceeds the 128 MiB upload limit; import it locally on the research server")
+                dest.write(chunk)
+        if not size:
+            raise DatasetImportError("The uploaded ZIP is empty")
+        report = import_stew_archive(temporary, folder, archive.filename or "STEW_Dataset.zip")
+        write_json(get_root() / "active-dataset.json", {"folder": str(folder), "report": report})
+        return report
+    except DatasetImportError as exc:
+        if folder.exists():
+            shutil.rmtree(folder)
+        raise HTTPException(422, str(exc)) from exc
+    finally:
+        await archive.close()
+        temporary.unlink(missing_ok=True)
 
 @app.post("/datasets/validate")
 async def validate_dataset(files: list[UploadFile] = File(...)):

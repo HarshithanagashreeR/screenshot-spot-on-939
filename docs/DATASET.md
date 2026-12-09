@@ -1,8 +1,16 @@
 # STEW dataset ingestion
 
-No dataset is distributed or downloaded automatically. Obtain the STEW release legally and review its original documentation. No actual dataset was available during implementation.
+No dataset is distributed or downloaded automatically. Obtain the STEW release legally and review its original documentation. The uploaded release has now been validated, but remains outside Git and the application bundle.
 
-The loader accepts plain numeric TXT/CSV files, samples as rows and exactly fourteen EEG channels as columns. If the original release contains headers, additional columns, or another container format, perform a documented lossless conversion before ingestion. It does not silently guess channel order, labels, or subject IDs. The 128 Hz rate is declared in the manifest; raw numeric recordings do not independently prove sampling rate.
+## Original STEW ZIP (recommended)
+
+Use `python -m scripts.import_stew --archive /absolute/path/STEW_Dataset.zip --data-root "$HOME/quantummind-data" --set-active` or the dashboard's original-ZIP upload. The importer recognizes `subNN_lo.txt`, `subNN_hi.txt`, and `ratings.txt`; requires subjects 01–48 and both conditions; verifies 19,200 × 14 finite numeric values, 45 rating rows, and SHA-256 hashes; and preserves raw members byte-for-byte. It generates the manifest and integrity CSVs in private storage. Missing ratings for 05/24/42 stay missing and are not imputed. Only one recording is loaded for numeric inspection at a time. Import performs no filtering, rejection, or training.
+
+The 128 Hz rate and channel order come from release documentation; raw numeric recordings do not independently prove them. Binary lo/hi labels are experimental-condition proxies, not epoch-level subjective workload ratings. Methodology remains pending approval in `METHODOLOGY_REVIEW.md`.
+
+## Custom manifest workflow
+
+The legacy loader accepts plain numeric TXT/CSV files, samples as rows and exactly fourteen EEG channels as columns. If another release contains headers, additional columns, or another container format, perform a documented lossless conversion before ingestion. It does not silently guess channel order, labels, or subject IDs. The 128 Hz rate is declared in the manifest.
 
 Create `manifest.json` **outside the source repository** alongside the recordings:
 

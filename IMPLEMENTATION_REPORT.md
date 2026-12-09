@@ -7,8 +7,9 @@
 - Models: `backend/models/{eegnet,qm_adapnet_lite,unentangled_vqc,mlp_adapter,classical_baselines}.py`.
 - Training: `backend/training/{protocol,engine,checkpoints}.py`.
 - Evaluation: `backend/evaluation/{metrics,audit}.py`.
-- Tests: `backend/tests/{conftest,test_research,test_api,test_pipeline}.py`.
-- Reproduction: `configs/experiment.yaml`, `scripts/{validate_dataset,run_experiment,audit_experiment}.py`, `requirements.txt`, `requirements.lock`, `Dockerfile`, `compose.yaml`, `.dockerignore`, `REPRODUCIBILITY.md`, `docs/{DATASET,METHODOLOGY,API}.md`, updated `README.md` and architecture rules.
+- Tests: `backend/tests/{conftest,test_research,test_api,test_pipeline,test_stew_import}.py`.
+- Reproduction: `configs/experiment.yaml`, `scripts/{validate_dataset,run_experiment,audit_experiment,import_stew}.py`, `requirements.txt`, `requirements.lock`, `Dockerfile`, `compose.yaml`, `.dockerignore`, `REPRODUCIBILITY.md`, `REPRODUCIBILITY_GUIDE.md`, `docs/{DATASET,METHODOLOGY,API}.md`, updated `README.md` and architecture rules.
+- Real-data integrity/methodology: `dataset_{manifest,hashes}.csv`, `artifact_epoch_counts.csv`, `dataset_integrity_report.md`, `dataset_label_provenance.md`, `METHODOLOGY_REVIEW.md`, `ARTIFACT_REJECTION_REPORT.md`, `LABELING_PROTOCOL.md`, `SEGMENTATION_PROTOCOL.md`, `TEST_REPORT.md`, and readiness/preservation/inventory reports.
 
 ## 2. Genuinely implemented models
 
@@ -18,8 +19,9 @@ Architecture details missing from the brief were explicitly instantiated and doc
 
 ## 3. Verification observed
 
-- **43 Python tests passed**; three non-fatal library warnings. Includes actual optimization of all seven models across eight folds on **synthetic software-unit fixtures only**, saved prediction/label metrics, checkpoint reloading, duplicate/leakage checks, quantum gradients, exact counts, API validation, Holm calculations, and tampered-metric audit rejection.
-- **5 frontend tests passed**: index route, exact adapter count metadata, service address validation.
+- **49 Python tests passed** in this review; three non-fatal library warnings. Includes six new original-ZIP importer/status tests and actual optimization of all seven models across eight folds on **synthetic software-unit fixtures only**, saved prediction/label metrics, checkpoint reloading, duplicate/leakage checks, quantum gradients, exact counts, API validation, Holm calculations, and tampered-metric audit rejection.
+- **5 frontend tests passed**: index route, exact adapter count metadata, service address validation. Total: **54 passed**.
+- The actual 53 MB STEW ZIP passed both CLI and live API import; the real integrity panel was inspected in Chromium with no page errors and no accuracy cards. Experiment history remained empty.
 - Live dashboard checked at 1440×1050 and 390×844: no document overflow, no runtime errors; settings editable and wrong service rejected.
 - Connected to an actual local FastAPI service; malformed EEG files rejected; training disabled without a validated dataset; empty results remained honest.
 - A separate explicitly synthetic **software browser test** exercised real upload → validation → MLP training → all 8 fold rows and 48 subject rows → actual artifact ZIP download. This is not STEW evaluation or scientific evidence. Temporary service stopped after verification. Test data/results remain outside tracked source under `/tmp` only.
@@ -27,7 +29,7 @@ Architecture details missing from the brief were explicitly instantiated and doc
 
 ## 4–7. Dataset, execution, metrics and artifacts
 
-**Real STEW dataset available:** no. **Real STEW training executed:** no. **Genuine STEW accuracy calculated:** no. **Real STEW study artifacts saved:** none. Software test checkpoints, logs, predictions and archives were generated only under `/tmp` and are not displayed as research results or committed. No synthetic final evaluation is substituted.
+**Real STEW dataset validated:** yes, 48 subjects/96 recordings from the uploaded archive; raw files remain outside Git. **Real STEW training executed:** no. **Genuine STEW accuracy calculated:** no. **Real STEW study artifacts saved:** none. Integrity manifests and corrected audit reports are not model results. Software test checkpoints, logs, predictions and archives were generated only under `/tmp` and are not displayed as research results or committed. No synthetic final evaluation is substituted. See `METHODOLOGY_REVIEW.md` for unresolved scientific decisions.
 
 ## 8. Source preservation / GitHub
 
@@ -35,7 +37,7 @@ All implementation files are in the local project repository. A local commit pre
 
 ## 9. Incomplete / blocked
 
-- Real dataset validation and publication study: blocked by missing legally obtained STEW recordings and independently verified manifest.
+- Real dataset integrity: validated from the uploaded release. Publication study: blocked pending methodology approval, artifact policy, persistent runtime import, and pilot/full-run gates.
 - Original pretrained backbone reproduction: blocked by missing weights and provenance; training-fold-pretrained alternative is implemented.
 - Calibration k=5,10,20 and ±150 sensitivity: deliberately unavailable under user-approved k=0-only scope; exact policy/units remain undefined.
 - External persistent HTTPS Python service: deployment instructions supplied; no permanent public service provisioned. Protect it with an access gateway; the single-researcher API has no built-in multi-user auth.

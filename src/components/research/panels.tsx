@@ -50,8 +50,8 @@ export function DatasetPanel({
             STEW · Subject-independent cognitive workload classification
           </div>
           <p className="banner-copy">
-            Supply original numeric EEG recordings with an explicit subject and condition manifest.
-            Files are never committed to the source repository.
+            Supply the original STEW ZIP or numeric recordings with an explicit subject and condition
+            manifest. Files are never committed to the source repository.
           </p>
         </div>
       </div>
@@ -75,13 +75,13 @@ export function DatasetPanel({
           <div className="stats-row">
             {[
               ["Verified subjects", validation.subject_count],
-              ["EEG channels", validation.channels],
-              ["Epochs extracted", validation.epochs],
-              ["Samples per epoch", validation.epoch_samples],
+              ["Original recordings", validation.recording_count ?? validation.recordings.length],
+              ["Rated subjects", validation.ratings?.rated_subjects ?? "Not supplied"],
+              ["Potential 2 s epochs", validation.epochs],
             ].map(([label, value]) => (
               <div key={label} className="stat-card">
                 <div className="stat-label">{label}</div>
-                <div className="stat-value">{Number(value).toLocaleString()}</div>
+                <div className="stat-value">{typeof value === "number" ? value.toLocaleString() : value}</div>
                 <div className="stat-note">
                   <Check />
                   Validated from uploaded files
@@ -89,11 +89,26 @@ export function DatasetPanel({
               </div>
             ))}
           </div>
+          {validation.label_provenance && validation.ratings && (
+            <div className="research-banner">
+              <ShieldCheck size={18} />
+              <div>
+                <div className="banner-title">Condition-proxy labels · ratings kept separate</div>
+                <p className="banner-copy">
+                  lo = rest and hi = SIMKAP task. These are not epoch-level subjective workload
+                  ratings. Missing ratings: {validation.ratings.missing_subjects.join(", ") || "none"};
+                  those subjects remain in condition-proxy analysis but cannot enter rating-dependent analysis.
+                </p>
+              </div>
+              <span className="banner-tag">NO RATING IMPUTATION</span>
+            </div>
+          )}
+          {validation.epoch_status && <p className="field-note">{validation.epoch_status}</p>}
           <div className="section-head">
-            <h2>Recording-level validation</h2>
+            <h2>Recording-level integrity</h2>
             <span className="badge green">
               <FileCheck2 size={12} />
-              Passed
+              Structure passed · no cleaning applied
             </span>
           </div>
           <div className="panel table-wrap">
@@ -104,8 +119,9 @@ export function DatasetPanel({
                   <th>Subject</th>
                   <th>Condition</th>
                   <th>Samples</th>
-                  <th>Epochs</th>
-                  <th>Discarded</th>
+                  <th>Channels</th>
+                  <th>Rating</th>
+                  <th>Integrity flags</th>
                 </tr>
               </thead>
               <tbody>
@@ -114,9 +130,10 @@ export function DatasetPanel({
                     <td className="mono">{r.file}</td>
                     <td>{r.subject}</td>
                     <td>{r.condition}</td>
-                    <td>{r.samples}</td>
-                    <td>{r.epochs}</td>
-                    <td>{r.discarded_samples}</td>
+                    <td>{r.samples.toLocaleString()}</td>
+                    <td>{r.channels ?? validation.channels}</td>
+                    <td>{r.rating_available ? r.rating : "Missing"}</td>
+                    <td>{r.artifact_flags?.length ? r.artifact_flags.join("; ") : "None flagged"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -162,9 +179,10 @@ export function DatasetPanel({
       <section className="doc-section">
         <h2>Manifest requirements</h2>
         <p>
-          48 subject identifiers, 14 distinct channel names, a declared 128 Hz sample rate, and two
-          explicit condition labels mapped to 0 and 1. One numeric recording per file, with channels
-          as columns. Both classes are required for every subject.
+          The original ZIP must contain ratings.txt and sub01–sub48 recordings with both _lo and
+          _hi suffixes, exactly 19,200 samples and 14 channels each. Alternatively, a custom manifest
+          requires 48 subject identifiers, a declared 128 Hz sample rate, and two explicit condition
+          labels. Raw files are preserved byte-for-byte outside source control.
         </p>
       </section>
       <section className="doc-section">

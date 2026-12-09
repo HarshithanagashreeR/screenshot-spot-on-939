@@ -11,6 +11,7 @@ src/                      TanStack Start / React research frontend
 backend/
   app/main.py             Private FastAPI research endpoints
   data/stew.py            Explicit manifest ingestion and file validation
+  data/stew_import.py     Secure original-STEW ZIP import, ratings and integrity reports
   preprocessing/riemann.py  Shrinkage covariances and affine-invariant tangent mapping
   models/                 EEGNet, genuine VQCs, 44-parameter MLP, fitted classical baselines
   training/               Subject folds, real optimization and checkpoint inference
@@ -50,9 +51,23 @@ bun run dev
 
 Open the dashboard and choose **Connect service**, entering `http://localhost:8000` for local development. Set `QUANTUMMIND_ORIGINS` to your actual frontend origin. A hosted dashboard requires an externally deployed, protected HTTPS Python service; no public service is provisioned by this code. Read [API deployment notes](docs/API.md).
 
-## Run a genuine study
+## Import STEW without training
 
-Supply original recordings and an independently verified `manifest.json`; see [dataset requirements](docs/DATASET.md). Then:
+The uploaded 53 MB release is **not committed**. Import the original ZIP into the service's private data directory:
+
+```bash
+export QUANTUMMIND_DATA_DIR="$HOME/quantummind-data"
+python -m scripts.import_stew --archive /absolute/path/STEW_Dataset.zip --data-root "$QUANTUMMIND_DATA_DIR" --set-active
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --workers 1
+```
+
+Alternatively, connect the dashboard and select the original ZIP under **Dataset validation**. The importer preserves raw bytes, validates all 96 recordings and `ratings.txt`, writes `manifest.json`, `dataset_manifest.csv`, and `dataset_hashes.csv`, and never starts training. `GET /datasets/status` reports availability. Missing ratings for subjects 05, 24, and 42 remain missing; they do not exclude those subjects from condition-proxy analysis.
+
+**Methodology approval is still required before real training.** Read [METHODOLOGY_REVIEW.md](METHODOLOGY_REVIEW.md), [dataset integrity evidence](dataset_integrity_report.md), and [artifact feasibility](ARTIFACT_REJECTION_REPORT.md). The reviewed fixed k=20/36-epoch segmentation is infeasible under the audited strict cleaning rules.
+
+## Run a genuine study after approval
+
+For an approved custom dataset, supply original recordings and an independently verified `manifest.json`; see [dataset requirements](docs/DATASET.md). Then:
 
 ```bash
 python -m scripts.validate_dataset --dataset /absolute/path/to/stew
@@ -60,7 +75,7 @@ python -m scripts.run_experiment --dataset /absolute/path/to/stew --output ~/qua
 python -m scripts.audit_experiment --experiment ~/quantummind-data/experiments/<experiment-id> --dataset /absolute/path/to/stew
 ```
 
-Or upload the real dataset through the connected dashboard, configure models, and run. Status and results come only from actual service computation.
+Status and results come only from actual service computation. No real experiment has been run in this review.
 
 ## Scientific boundaries
 

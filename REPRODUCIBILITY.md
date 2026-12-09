@@ -6,7 +6,7 @@
 
 **Unit tested:** explicitly synthetic software fixtures only. These fixtures exercise actual model fitting and checkpoint predictions but are not real EEG and never constitute research evidence. Read `IMPLEMENTATION_REPORT.md` for the observed test outcome.
 
-**Experimentally executed on real STEW data:** no. **Scientifically verified:** no. Dataset and original pretrained backbone were not supplied. No genuine STEW accuracy, training logs, predictions, checkpoints or study artifacts have been generated. The code supports training-fold-pretrained EEGNet as a documented alternative. Calibration and ±150 are excluded.
+**Real STEW integrity audit executed:** yes, using the uploaded 48-subject archive; see `dataset_integrity_report.md` and corrected v2 audit evidence. **Model training on real STEW data:** no. **Scientifically verified classification protocol:** no; decisions remain pending in `METHODOLOGY_REVIEW.md`. Original pretrained backbone weights/provenance were not supplied. No genuine STEW accuracy, training logs, predictions, checkpoints or study artifacts have been generated. The code supports training-fold-pretrained EEGNet as a documented alternative. Calibration and ±150 are excluded.
 
 ## Exact environment
 
@@ -24,7 +24,13 @@ bunx vitest run src/test/app-routing.test.tsx src/test/research-api.test.ts --ma
 
 ## Real experiment
 
-Obtain the release legally; construct and verify the explicit manifest described in `docs/DATASET.md` outside the repository. Review `docs/METHODOLOGY.md` before publication.
+Obtain the release legally and keep it outside the repository. Import without training:
+
+```bash
+python -m scripts.import_stew --archive /absolute/path/STEW_Dataset.zip --data-root "$HOME/quantummind-data" --set-active
+```
+
+Review and approve `METHODOLOGY_REVIEW.md` before any pilot or full run. For a separately approved custom-manifest workflow:
 
 ```bash
 python -m scripts.validate_dataset --dataset /absolute/path/to/stew

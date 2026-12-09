@@ -93,11 +93,35 @@ export interface Validation {
     subject: string;
     condition: string;
     samples: number;
+    channels?: number;
     epochs: number;
     discarded_samples: number;
+    rating_available?: boolean;
+    rating?: number | null;
+    artifact_flags?: string[];
+    flatlines?: { confirmed_segments: number; max_samples: number; channels: string[] };
   }[];
+  recording_count?: number;
+  expected_samples?: number;
+  epoch_status?: string;
+  dataset_fingerprint?: string;
+  source_archive?: { name: string; bytes: number; sha256: string };
+  label_provenance?: { type: string; rest: string; task: string; epoch_level_subjective_ratings: boolean };
+  ratings?: {
+    granularity: string;
+    scale: string;
+    rated_subjects: number;
+    missing_subjects: string[];
+    matches_documented_missing: boolean;
+  };
   warnings: string[];
   checksums: Record<string, string>;
+}
+export interface DatasetStatus {
+  available: boolean;
+  dataset_id?: string;
+  report?: Validation;
+  message: string;
 }
 export interface Metrics {
   accuracy: number;
@@ -160,8 +184,13 @@ export function validateServiceUrl(raw: string): string {
     );
   return raw.replace(/\/+$/, "");
 }
-export async function apiRequest<T>(base: string, path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${base}${path}`, { ...init, signal: AbortSignal.timeout(30000) });
+export async function apiRequest<T>(
+  base: string,
+  path: string,
+  init?: RequestInit,
+  timeoutMs = 30000,
+): Promise<T> {
+  const response = await fetch(`${base}${path}`, { ...init, signal: AbortSignal.timeout(timeoutMs) });
   if (!response.ok) {
     const body: unknown = await response.json().catch(() => null);
     const detail =
