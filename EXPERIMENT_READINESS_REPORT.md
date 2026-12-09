@@ -7,15 +7,20 @@
 - The dataset status API reports availability and the frontend displays integrity and label provenance.
 - Seven model implementations and synthetic software tests exist; no real-data model result is claimed.
 
+## Approved methodology direction — 2026-12-09
+
+- Primary outcome is the lo/hi experimental-condition proxy, not subjective rating classification.
+- Retain all 48 subjects, including 05/24/42; missing ratings remain descriptive-metadata limitations only.
+- k=0 only; calibration and ±150 sensitivity studies remain excluded.
+- Use variable counts of prespecified clean epochs with subject-level aggregation, not fixed 36-epoch test quotas.
+- Retain eight-fold subject-grouped primary evaluation and subject-level statistical inference; LOSO requires separate sensitivity-analysis approval.
+- Restrict parameter-count matching to the three 44-parameter adapters and disclose the backbone; no quantum-kernel model is approved.
+
 ## Not ready: approval required
 
-- Primary outcome wording: condition proxy versus subjective ratings.
-- k=0 confirmation and exclusion of calibration/±150 sensitivity.
 - 0.5 versus 1 Hz high-pass and 50 Hz notch choice.
 - Artifact detection, repair/rejection, amplitude units/thresholds, and minimum retention.
-- Variable clean epochs versus fixed 36-epoch test quotas.
-- Eight-fold primary evaluation versus optional LOSO sensitivity.
-- Subject-level statistical inference and parameter-matching claim scope.
+- Separate approval to execute the pilot, followed by pilot review and separate full-training approval.
 
 Read `METHODOLOGY_REVIEW.md` for evidence and recommendations. The supplied fixed k=20/36 segmentation is not feasible after its strict artifact rules.
 
@@ -26,4 +31,4 @@ Read `METHODOLOGY_REVIEW.md` for evidence and recommendations. The supplied fixe
 
 ## Execution status
 
-**No model training was started; no predictions, checkpoints, accuracy metrics, or statistical results were generated.** The active experiment history is empty. Full training waits for methodology approval and a subsequent pilot gate.
+**The methodology direction is approved, but no model training was started; no predictions, checkpoints, accuracy metrics, or statistical results were generated.** The active experiment history is empty. Filtering and artifact rules still require approval, followed by separate pilot-execution and full-training approvals.

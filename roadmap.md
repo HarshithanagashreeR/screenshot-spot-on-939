@@ -7,4 +7,7 @@
 - [x] Complete focused methodology review using the uploaded STEW archive and audit script; no real-data training or protocol adoption.
 - [x] Implement secure streaming STEW ZIP import, dataset status API, integrity dashboard, and synthetic-fixture tests.
 - [x] Validate the uploaded real archive and generate integrity, label, segmentation, and artifact reports outside tracked raw data.
-- [ ] Execute real STEW study — awaits methodology approval; original pretrained backbone reproduction also requires weights/provenance. Calibration studies remain excluded under approved k=0-only scope.
+- [x] Record user approval of the recommended k=0 methodology direction: condition proxy, all 48 subjects, variable clean epochs, and eight-fold subject-grouped evaluation; no training started.
+- [ ] Resolve high-pass, notch, and exact artifact-handling rules — awaits user approval.
+- [ ] Execute a predeclared real-data pilot — awaits filter/artifact approval and separate pilot approval.
+- [ ] Execute the full STEW study — awaits pilot review and separate full-training approval; original pretrained backbone reproduction also requires weights/provenance. Calibration studies remain excluded under approved k=0-only scope.
