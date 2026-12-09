@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## QuantumMind architecture
+- Keep the TanStack frontend at the repository root and the deployable Python research service under `backend/`; Python scientific workloads cannot execute in the published frontend runtime.
+- Treat the external FastAPI service as the sole source of dataset validations, training status and results; never create demo results in the frontend.
+- Persist private EEG data and experiment artifacts outside tracked source; all training transforms must fit on training subjects only.

@@ -1,0 +1,16 @@
+.git
+.jj
+node_modules
+src
+public
+.lovable
+.oj-cache
+.venv
+**/__pycache__
+**/*.pyc
+research-data
+results
+checkpoints
+datasets
+.env
+.env.*

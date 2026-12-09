@@ -1,0 +1,44 @@
+# STEW dataset ingestion
+
+No dataset is distributed or downloaded automatically. Obtain the STEW release legally and review its original documentation. No actual dataset was available during implementation.
+
+The loader accepts plain numeric TXT/CSV files, samples as rows and exactly fourteen EEG channels as columns. If the original release contains headers, additional columns, or another container format, perform a documented lossless conversion before ingestion. It does not silently guess channel order, labels, or subject IDs. The 128 Hz rate is declared in the manifest; raw numeric recordings do not independently prove sampling rate.
+
+Create `manifest.json` **outside the source repository** alongside the recordings:
+
+```json
+{
+  "sampling_hz": 128,
+  "channel_names": [
+    "AF3",
+    "F7",
+    "F3",
+    "FC5",
+    "T7",
+    "P7",
+    "O1",
+    "O2",
+    "P8",
+    "T8",
+    "FC6",
+    "F4",
+    "F8",
+    "AF4"
+  ],
+  "label_mapping": { "lo": 0, "hi": 1 },
+  "recordings": [
+    { "file": "sub01_lo.txt", "subject": "01", "condition": "lo", "skiprows": 0 },
+    { "file": "sub01_hi.txt", "subject": "01", "condition": "hi", "skiprows": 0 }
+  ]
+}
+```
+
+This is a **schema example, not observed STEW metadata**. Replace it with the original release's verified channel order and labels and list every real recording for all 48 subjects. Do not create synthetic recordings. For comma-separated files add `"delimiter": ","`. Subjects must have both binary conditions. Duplicate filenames, identical signal contents, nonfinite inputs, path traversal and incorrect channel/subject counts fail validation. All paths must remain under the dataset directory; browser upload supports flat filenames.
+
+Expected protocol: 48 subjects; 14 channels; declared 128 Hz; two workload classes; nonoverlapping 2-second epochs (256 samples). Strict mismatches stop execution rather than altering the protocol. Failure details disclose the discrepancy; a successful report records observed samples, per-file tails, channel names, subjects, label mapping, and SHA-256 checksums.
+
+Filtering: fourth-order 0.5–45 Hz Butterworth bandpass, zero-phase, within each recording; 50 Hz notch at Q=30. Both are explicit assumptions in `configs/experiment.yaml` and need approval against the true release/acquisition environment. Filtering occurs independently per recording, so it does not fit a cross-subject distribution. Incomplete epochs are discarded. Model tensors are channels × samples, while the scientific input convention is samples × channels.
+
+Per-fold channel standardization uses training epochs only. Latent standardization uses training embeddings only. Covariances use per-epoch Ledoit–Wolf estimation; affine-invariant tangent references are fitted only on training covariances. No test subject enters backbone training or hyperparameter tuning.
+
+The manifest mapping defines **condition-based binary workload labels**, not rating-derived thresholds. If the publication targets self-reported ratings rather than recording conditions, the label policy must be explicitly revised and verified before executing this protocol.
