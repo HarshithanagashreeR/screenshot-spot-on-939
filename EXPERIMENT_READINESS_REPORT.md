@@ -9,6 +9,8 @@
 
 ## Approved methodology direction — 2026-12-09
 
+**Implementation update:** the approved filter and flatlines-only rule are now implemented; actual preprocessing and the predeclared pilot have completed. The bullets below describe their original approval scope. Read `PREPROCESSING_VERIFICATION_REPORT.md`, `PILOT_RESULTS.md`, and `EXPERIMENT_VERIFICATION_REPORT.md` for current execution evidence. No full experiment has started.
+
 - Primary outcome is the lo/hi experimental-condition proxy, not subjective rating classification.
 - Retain all 48 subjects, including 05/24/42; missing ratings remain descriptive-metadata limitations only.
 - k=0 only; calibration and ±150 sensitivity studies remain excluded.
@@ -21,8 +23,8 @@
 
 ## Not ready: approval required
 
-- A predeclared pilot specifying models, folds, budgets, retention checks, and stopping criteria, followed by separate approval to execute it.
-- Pilot review and separate full-training approval.
+- Review of the actual completed pilot and separate full-training approval.
+- A predeclared subject-level statistical/uncertainty plan; the old exploratory fold-level Wilcoxon implementation is not sufficient.
 
 Read `METHODOLOGY_REVIEW.md` for evidence and recommendations. The supplied fixed k=20/36 segmentation is not feasible after its strict artifact rules.
 
@@ -33,4 +35,4 @@ Read `METHODOLOGY_REVIEW.md` for evidence and recommendations. The supplied fixe
 
 ## Execution status
 
-**The methodology direction, filtering choices, and flatlines-only rejection are approved, but no model training was started; no predictions, checkpoints, accuracy metrics, or statistical results were generated.** The previously verified experiment history was empty; no new execution occurred for this approval. Code and execution configuration remain unchanged. Separate pilot-execution and full-training approvals are still required.
+**The real-data pilot completed with two model evaluations and 584 predictions.** Both checkpoints replay exactly; actual results are preserved, including the quantum model's poorer performance. No full experiment was run and no full-study statistics exist. Review the actual pilot and approve a predeclared full-study plan before further training.

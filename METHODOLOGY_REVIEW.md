@@ -2,6 +2,10 @@
 
 **Status:** review completed against the uploaded STEW archive and supplied audit outputs on 2026-12-09 UTC. **The recommended k=0 methodology direction was approved by the user on 2026-12-09 UTC. No real-data models were trained.** The approval covers the condition-proxy outcome, all 48 subjects, variable retained epochs with subject-level aggregation, eight-fold subject-grouped evaluation, subject-level inference, restricted parameter-matching claims, a 1 Hz high-pass, removal of the 50 Hz notch, and flatlines-only epoch rejection. Pilot execution and full training remain unapproved; `configs/experiment.yaml` and the training engine remain unchanged.
 
+## Implementation and pilot update — 2026-12-09
+
+Following the subsequent implementation-and-pilot request, the approved 1–45 Hz/no-notch and flatlines-only pipeline is implemented. Actual preprocessing retains 7,052 of 7,200 epochs across all 48 subjects. A separately predeclared eight-subject, two-model pilot completed with 584 real predictions and exact checkpoint replay; full training has not started. `PREPROCESSING_VERIFICATION_REPORT.md`, `PILOT_RESULTS.md`, and `EXPERIMENT_VERIFICATION_REPORT.md` contain current evidence. The review below preserves the pre-implementation findings and approval history; its descriptions of the old engine and pending pilot are historical, not current execution status.
+
 ## Evidence and scope
 
 Primary evidence is the uploaded `STEW_Dataset.zip` (54,811,358 bytes; SHA-256 `539aeb2c307b267548278638b2fcba16b205ce107775b7dd5b88f639367bee1d`), all 96 recordings, `ratings.txt`, and outputs from the supplied `stew_dataset_audit.py`. The original audit files were preserved. `dataset_integrity_report.md`, `ARTIFACT_REJECTION_REPORT.md`, and `artifact_epoch_counts.csv` are corrected v2 outputs. The audit's statement that 43 subjects are missing is wrong: its inventory and direct parsing establish 48/48 subjects.
