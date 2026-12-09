@@ -55,7 +55,7 @@ def fit_neural(model, x, y, config, log):
     model.eval()
     return model
 
-def execute(dataset_root: Path, output: Path, config: dict):
+def execute(dataset_root: Path, output: Path, config: dict, pilot_split: dict | None = None):
     validate_config(config)
     seed_everything(config["seed"])
     output.mkdir(parents=True, exist_ok=True)
@@ -65,7 +65,18 @@ def execute(dataset_root: Path, output: Path, config: dict):
     try:
         dataset = load_dataset(dataset_root, config)
         write_json(output / "dataset-validation.json", dataset.report)
-        folds = list(subject_folds(dataset.subjects, config["seed"]))
+        if pilot_split is None:
+            folds = list(subject_folds(dataset.subjects, config["seed"]))
+        else:
+            train_ids = np.array(pilot_split["train_subjects"])
+            test_ids = np.array(pilot_split["test_subjects"])
+            if not len(train_ids) or not len(test_ids) or set(train_ids) & set(test_ids):
+                raise ValueError("Pilot requires disjoint, nonempty subject groups")
+            if not (set(train_ids) | set(test_ids)).issubset(set(dataset.subjects)):
+                raise ValueError("Pilot subject absent from dataset")
+            folds = [(0, np.flatnonzero(np.isin(dataset.subjects, train_ids)), np.flatnonzero(np.isin(dataset.subjects, test_ids)), train_ids, test_ids)]
+            state["metadata"]["pilot_split"] = pilot_split
+            state["metadata"]["study_scope"] = "small pilot only; not eight-fold full experiment"
         fold_meta = [{"fold": f, "train_subjects": tr.tolist(), "test_subjects": te.tolist(), "train_epochs": len(ti), "test_epochs": len(vi)} for f, ti, vi, tr, te in folds]
         write_json(output / "folds.json", fold_meta)
         total = len(folds) * len(config["models"])
@@ -81,7 +92,7 @@ def execute(dataset_root: Path, output: Path, config: dict):
             backbone, backbone_error = None, None
             if needs_backbone:
                 try:
-                    state["message"] = f"Fold {fold + 1}/8: training backbone on 42 training subjects"
+                    state["message"] = f"Fold {fold + 1}/{len(folds)}: training backbone on {len(train_ids)} training subjects"
                     write_json(state_path, state)
                     with (fold_dir / "backbone-training.jsonl").open("w") as log:
                         backbone = fit_neural(EEGNet(), (xtr - mean) / std, ytr, config, log)
@@ -94,7 +105,7 @@ def execute(dataset_root: Path, output: Path, config: dict):
                 except Exception:
                     backbone_error = traceback.format_exc()
             for name in config["models"]:
-                state["message"] = f"Fold {fold + 1}/8: fitting {name}"
+                state["message"] = f"Fold {fold + 1}/{len(folds)}: fitting {name}"
                 write_json(state_path, state)
                 result = {"fold": fold, "model": name, "train_subjects": train_ids.tolist(), "test_subjects": test_ids.tolist()}
                 try:

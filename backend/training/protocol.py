@@ -24,6 +24,10 @@ def validate_config(c):
         raise ValueError("Invalid training configuration")
     if c["backbone_source"] != "train_per_fold":
         raise ValueError("Only training-fold-pretrained backbones are supported")
+    if list(c["bandpass"]) != [1.0, 45.0] or c.get("notch_hz") is not None:
+        raise ValueError("Approved filtering requires 1–45 Hz with no notch")
+    if c.get("artifact_policy") != "flatlines_only" or c.get("flatline_samples") != 10:
+        raise ValueError("Approved artifact rejection requires confirmed 10-sample flatlines only")
 
 def subject_folds(subjects, seed=42):
     unique = np.array(sorted(set(subjects)))

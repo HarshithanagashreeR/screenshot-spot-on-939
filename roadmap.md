@@ -11,5 +11,7 @@
 - [x] Record user approval of a 1 Hz high-pass; configuration unchanged and no training started.
 - [x] Record user approval to remove the 50 Hz notch; configuration unchanged and no training started.
 - [x] Record user approval of flatlines-only epoch rejection; residual amplitude/channel artifacts disclosed, configuration unchanged and no training started.
-- [ ] Execute a predeclared real-data pilot — awaits a specific pilot proposal and separate pilot-execution approval.
+- [ ] Implement approved preprocessing and per-subject summaries; verify with automated tests and actual STEW data.
+- [ ] Execute and verify a predeclared real-data pilot with saved predictions, metrics, checkpoints and provenance.
+- [ ] Produce preprocessing and pilot verification reports; stop before full training for review of the actual pilot.
 - [ ] Execute the full STEW study — awaits pilot review and separate full-training approval; original pretrained backbone reproduction also requires weights/provenance. Calibration studies remain excluded under approved k=0-only scope.

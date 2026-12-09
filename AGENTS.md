@@ -33,3 +33,5 @@ use the editor.
 - Keep the TanStack frontend at the repository root and the deployable Python research service under `backend/`; Python scientific workloads cannot execute in the published frontend runtime.
 - Treat the external FastAPI service as the sole source of dataset validations, training status and results; never create demo results in the frontend.
 - Persist private EEG data and experiment artifacts outside tracked source; all training transforms must fit on training subjects only.
+- Keep deterministic recording-level preprocessing in a shared Python module used by ingestion and experiments, so pilot and production cannot silently use different segmentation rules.
+- Keep pilot execution explicitly separate from eight-fold production execution, with a saved predeclaration and checkpoint replay, so a smoke pilot cannot be mistaken for the full study.

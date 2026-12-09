@@ -5,11 +5,14 @@ sampling_hz: 128
 channels: 14
 epoch_seconds: 2
 classes: 2
-bandpass: [0.5, 45.0]
-notch_hz: 50.0
+bandpass: [1.0, 45.0]
+notch_hz: null
+recording_samples: 19200
+artifact_policy: flatlines_only
+flatline_samples: 10
 calibration_k: 0
-calibration_policy: unresolved
-sensitivity_offset: 150
+calibration_policy: zero_calibration
+sensitivity_offset: null
 backbone_source: train_per_fold
 epochs: 30
 batch_size: 32
