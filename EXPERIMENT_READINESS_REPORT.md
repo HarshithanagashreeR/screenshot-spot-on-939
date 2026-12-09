@@ -15,10 +15,11 @@
 - Use variable counts of prespecified clean epochs with subject-level aggregation, not fixed 36-epoch test quotas.
 - Retain eight-fold subject-grouped primary evaluation and subject-level statistical inference; LOSO requires separate sensitivity-analysis approval.
 - Restrict parameter-count matching to the three 44-parameter adapters and disclose the backbone; no quantum-kernel model is approved.
+- Use a 1 Hz high-pass, matching the supplied audit; this is a protocol decision only and has not yet been implemented in the execution configuration.
 
 ## Not ready: approval required
 
-- 0.5 versus 1 Hz high-pass and 50 Hz notch choice.
+- Whether to remove or retain the 50 Hz notch.
 - Artifact detection, repair/rejection, amplitude units/thresholds, and minimum retention.
 - Separate approval to execute the pilot, followed by pilot review and separate full-training approval.
 

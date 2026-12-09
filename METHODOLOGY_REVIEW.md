@@ -1,6 +1,6 @@
 # QuantumMind scientific methodology review
 
-**Status:** review completed against the uploaded STEW archive and supplied audit outputs on 2026-12-09 UTC. **The recommended k=0 methodology direction was approved by the user on 2026-12-09 UTC. No real-data models were trained.** The approval covers the condition-proxy outcome, all 48 subjects, variable clean epochs with subject-level aggregation, eight-fold subject-grouped evaluation, subject-level inference, and restricted parameter-matching claims. Filtering, artifact handling, pilot execution, and full training remain unapproved; `configs/experiment.yaml` and the training engine remain unchanged.
+**Status:** review completed against the uploaded STEW archive and supplied audit outputs on 2026-12-09 UTC. **The recommended k=0 methodology direction was approved by the user on 2026-12-09 UTC. No real-data models were trained.** The approval covers the condition-proxy outcome, all 48 subjects, variable clean epochs with subject-level aggregation, eight-fold subject-grouped evaluation, subject-level inference, restricted parameter-matching claims, and a 1 Hz high-pass. The 50 Hz notch, artifact handling, pilot execution, and full training remain unapproved; `configs/experiment.yaml` and the training engine remain unchanged.
 
 ## Evidence and scope
 
@@ -101,7 +101,7 @@ The repository implements variational quantum circuits, not a quantum kernel or 
 
 ## 4. Recommended protocol — direction approved; execution details pending
 
-**Direction approved on 2026-12-09:** items 1–4 and 6–9 are adopted at the methodology level. Item 5 remains unresolved, and item 10 remains a gate rather than approval to execute a pilot. No training has started.
+**Direction approved on 2026-12-09:** items 1–4 and 6–9 are adopted at the methodology level. The **1 Hz high-pass is approved**, but item 5 and the notch decision remain unresolved; item 10 remains a gate rather than approval to execute a pilot. No training has started.
 
 1. **Primary estimand:** rest versus SIMKAP task, explicitly an experimental-condition proxy for workload. Keep subjective ratings as secondary descriptive metadata, not epoch labels.
 2. **Cohort:** all 48 subjects for the condition study. Do not exclude 05/24/42 for missing ratings. Report any signal-quality exclusions and reasons before fitting; do not silently drop subjects.
@@ -109,19 +109,18 @@ The repository implements variational quantum circuits, not a quantum kernel or 
 4. **Segmentation:** retain non-overlapping 2 s epochs. Prefer all epochs surviving one prespecified artifact rule over forcing 20/36 quotas. Aggregate metrics per subject so subjects with more clean epochs do not dominate.
 5. **Artifact handling:** approve one common rule before training. At minimum address confirmed flatlines, extreme amplitudes, and anomalous channels. Do not choose 100 versus 200 raw units from model performance. If repair is chosen, prespecify and validate it; do not apply CAR before bad-channel handling.
 6. **Evaluation:** retain the fixed eight-fold subject-grouped primary analysis for feasible computation. Generate out-of-fold predictions for every subject. Optionally add LOSO as a prespecified sensitivity analysis, not a second result to cherry-pick.
-7. **Preprocessing:** fit every learned transformation on training subjects only. Keep the current training-fold backbone unless original pretrained weights and provenance are supplied. Resolve the 0.5 versus 1 Hz high-pass and 50 Hz notch discrepancy before execution.
+7. **Preprocessing:** fit every learned transformation on training subjects only. Keep the current training-fold backbone unless original pretrained weights and provenance are supplied. Use the approved 1 Hz high-pass when execution is later authorized; resolve the 50 Hz notch discrepancy before implementation.
 8. **Metrics:** balanced accuracy, macro-F1, sensitivity, specificity, ROC-AUC where valid, and confusion matrices, plus per-subject results and exclusions. Use subjects as the inferential units; derive uncertainty from subject-level resampling or another reviewed method rather than treating epochs or overlapping CV folds as independent.
 9. **Comparisons:** describe only the three adapters as trainable-parameter-count matched. Report the backbone and all model/resource differences. Keep the two VQCs as simulator-based circuits; do not introduce a quantum kernel in this study without a new approval.
 10. **Pilot gate:** after approval, run a small predeclared real-data pilot with one classical and one quantum model, verify artifacts and reproduction, and obtain approval before full training.
 
 ## 5. Exact unresolved decisions requiring approval
 
-The 2026-12-09 direction approval resolves the primary outcome, k=0-only adaptation, all-48-subject cohort, variable clean epochs with subject-level aggregation, eight-fold subject-grouped primary evaluation, subject-level inference, restricted parameter-matching claims, and VQC-only scope. It does not authorize execution.
+The 2026-12-09 direction approval resolves the primary outcome, k=0-only adaptation, all-48-subject cohort, variable clean epochs with subject-level aggregation, eight-fold subject-grouped primary evaluation, subject-level inference, restricted parameter-matching claims, and VQC-only scope. The subsequent filter decision approves a **1 Hz high-pass**. Neither decision authorizes execution.
 
-1. What high-pass is approved: **0.5 Hz (engine)** or **1 Hz (supplied audit)**?
-2. Should the **50 Hz notch be removed** as the audit recommends, or retained with contrary evidence?
-3. What exact artifact rule is approved: flatline definition, amplitude threshold and units, bad-channel criteria, interpolation, ICA/ASR, and minimum retained epochs per subject/class?
-4. After those rules are fixed, is a specific predeclared **pilot execution** approved?
-5. After pilot review, is **full training** approved?
+1. Should the **50 Hz notch be removed** as the audit recommends, or retained with contrary evidence?
+2. What exact artifact rule is approved: flatline definition, amplitude threshold and units, bad-channel criteria, interpolation, ICA/ASR, and minimum retained epochs per subject/class?
+3. After those rules are fixed, is a specific predeclared **pilot execution** approved?
+4. After pilot review, is **full training** approved?
 
 Training remains blocked until filtering and artifact handling are resolved and the separate pilot and full-training gates are explicitly approved.
