@@ -45,7 +45,7 @@ This is a **schema example, not observed STEW metadata**. Replace it with the or
 
 Expected protocol: 48 subjects; 14 channels; declared 128 Hz; two workload classes; nonoverlapping 2-second epochs (256 samples). Strict mismatches stop execution rather than altering the protocol. Failure details disclose the discrepancy; a successful report records observed samples, per-file tails, channel names, subjects, label mapping, and SHA-256 checksums.
 
-Filtering: fourth-order 0.5–45 Hz Butterworth bandpass, zero-phase, within each recording; 50 Hz notch at Q=30. Both are explicit assumptions in `configs/experiment.yaml` and need approval against the true release/acquisition environment. Filtering occurs independently per recording, so it does not fit a cross-subject distribution. Incomplete epochs are discarded. Model tensors are channels × samples, while the scientific input convention is samples × channels.
+Filtering: fourth-order 0.5–45 Hz Butterworth bandpass, zero-phase, within each recording; 50 Hz notch at Q=30. **Approved direction (2026-12-09): 1 Hz high-pass and no 50 Hz notch.** The execution configuration still contains the original 0.5–45 Hz bandpass and notch and has not been changed. Filtering occurs independently per recording, so it does not fit a cross-subject distribution. Incomplete epochs are discarded. Model tensors are channels × samples, while the scientific input convention is samples × channels.
 
 Per-fold channel standardization uses training epochs only. Latent standardization uses training embeddings only. Covariances use per-epoch Ledoit–Wolf estimation; affine-invariant tangent references are fitted only on training covariances. No test subject enters backbone training or hyperparameter tuning.
 
