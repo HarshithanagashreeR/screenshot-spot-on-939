@@ -1,6 +1,6 @@
 # QuantumMind scientific methodology review
 
-**Status:** review completed against the uploaded STEW archive and supplied audit outputs on 2026-12-09 UTC. **The recommended k=0 methodology direction was approved by the user on 2026-12-09 UTC. No real-data models were trained.** The approval covers the condition-proxy outcome, all 48 subjects, variable clean epochs with subject-level aggregation, eight-fold subject-grouped evaluation, subject-level inference, restricted parameter-matching claims, a 1 Hz high-pass, and removal of the 50 Hz notch. Artifact handling, pilot execution, and full training remain unapproved; `configs/experiment.yaml` and the training engine remain unchanged.
+**Status:** review completed against the uploaded STEW archive and supplied audit outputs on 2026-12-09 UTC. **The recommended k=0 methodology direction was approved by the user on 2026-12-09 UTC. No real-data models were trained.** The approval covers the condition-proxy outcome, all 48 subjects, variable retained epochs with subject-level aggregation, eight-fold subject-grouped evaluation, subject-level inference, restricted parameter-matching claims, a 1 Hz high-pass, removal of the 50 Hz notch, and flatlines-only epoch rejection. Pilot execution and full training remain unapproved; `configs/experiment.yaml` and the training engine remain unchanged.
 
 ## Evidence and scope
 
@@ -101,13 +101,13 @@ The repository implements variational quantum circuits, not a quantum kernel or 
 
 ## 4. Recommended protocol — direction approved; execution details pending
 
-**Direction approved on 2026-12-09:** items 1–4 and 6–9 are adopted at the methodology level. The **1 Hz high-pass is approved** and the **50 Hz notch is approved for removal**, but item 5 (artifact handling) remains unresolved; item 10 remains a gate rather than approval to execute a pilot. No training has started.
+**Direction approved on 2026-12-09:** items 1–9 are adopted at the methodology level, with item 5 restricted to the user's flatlines-only choice. The **1 Hz high-pass is approved**, the **50 Hz notch is approved for removal**, and **flatlines-only rejection is approved**; item 10 remains a gate rather than approval to execute a pilot. No training has started.
 
 1. **Primary estimand:** rest versus SIMKAP task, explicitly an experimental-condition proxy for workload. Keep subjective ratings as secondary descriptive metadata, not epoch labels.
 2. **Cohort:** all 48 subjects for the condition study. Do not exclude 05/24/42 for missing ratings. Report any signal-quality exclusions and reasons before fitting; do not silently drop subjects.
 3. **Adaptation:** retain k=0. Do not implement k=5/10/20 or ±150 sensitivity until their policies and units are defined and separately approved.
 4. **Segmentation:** retain non-overlapping 2 s epochs. Prefer all epochs surviving one prespecified artifact rule over forcing 20/36 quotas. Aggregate metrics per subject so subjects with more clean epochs do not dominate.
-5. **Artifact handling:** approve one common rule before training. At minimum address confirmed flatlines, extreme amplitudes, and anomalous channels. Do not choose 100 versus 200 raw units from model performance. If repair is chosen, prespecify and validate it; do not apply CAR before bad-channel handling.
+5. **Artifact handling — flatlines only approved 2026-12-09:** reject 2 s epochs overlapping confirmed raw flatline runs of at least 10 identical samples. Use the same rule for all subjects and both conditions, retain variable surviving epoch counts, and do not force fixed quotas. No amplitude threshold, bad-channel repair, interpolation, ICA, or ASR is approved. Retain all 48 subjects as supported by the supplied audit; disclose retained counts and stop for review rather than silently exclude a subject if either class has no retained epochs. This is limited screening, not comprehensive artifact removal: amplitude and bad-channel artifacts remain and must be reported as limitations.
 6. **Evaluation:** retain the fixed eight-fold subject-grouped primary analysis for feasible computation. Generate out-of-fold predictions for every subject. Optionally add LOSO as a prespecified sensitivity analysis, not a second result to cherry-pick.
 7. **Preprocessing:** fit every learned transformation on training subjects only. Keep the current training-fold backbone unless original pretrained weights and provenance are supplied. Use the approved 1 Hz high-pass with no 50 Hz notch when execution is later authorized; report residual line noise through signal-quality review.
 8. **Metrics:** balanced accuracy, macro-F1, sensitivity, specificity, ROC-AUC where valid, and confusion matrices, plus per-subject results and exclusions. Use subjects as the inferential units; derive uncertainty from subject-level resampling or another reviewed method rather than treating epochs or overlapping CV folds as independent.
@@ -116,11 +116,11 @@ The repository implements variational quantum circuits, not a quantum kernel or 
 
 ## 5. Exact unresolved decisions requiring approval
 
-The 2026-12-09 direction approval resolves the primary outcome, k=0-only adaptation, all-48-subject cohort, variable clean epochs with subject-level aggregation, eight-fold subject-grouped primary evaluation, subject-level inference, restricted parameter-matching claims, and VQC-only scope. The subsequent filter decisions approve a **1 Hz high-pass** and **removal of the 50 Hz notch**. None of these decisions authorizes execution.
+The 2026-12-09 direction approval resolves the primary outcome, k=0-only adaptation, all-48-subject cohort, variable retained epochs with subject-level aggregation, eight-fold subject-grouped primary evaluation, subject-level inference, restricted parameter-matching claims, and VQC-only scope. Subsequent decisions approve a **1 Hz high-pass**, **removal of the 50 Hz notch**, and **flatlines-only rejection** as defined above. None of these decisions authorizes execution.
 
 1. **Resolved 2026-12-09:** remove the 50 Hz notch, matching the supplied audit. Residual line noise is reported through signal-quality review instead of an additional filter.
-2. What exact artifact rule is approved: flatline definition, amplitude threshold and units, bad-channel criteria, interpolation, ICA/ASR, and minimum retained epochs per subject/class?
-3. After that rule is fixed, is a specific predeclared **pilot execution** approved?
+2. **Resolved 2026-12-09:** flatlines-only rejection, with no amplitude-based rejection or channel repair. Residual artifacts remain a declared study limitation; no fixed retention quota is imposed.
+3. Is a specific predeclared **pilot execution** approved? Its models, folds, budgets, retention checks, and stopping criteria must be presented before execution approval.
 4. After pilot review, is **full training** approved?
 
-Training remains blocked until artifact handling is resolved and the separate pilot and full-training gates are explicitly approved.
+Training remains blocked pending a predeclared pilot and explicit pilot-execution approval. Full training requires a separate approval after pilot review. Code and execution configuration remain unchanged.

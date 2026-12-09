@@ -10,6 +10,6 @@
 - [x] Record user approval of the recommended k=0 methodology direction: condition proxy, all 48 subjects, variable clean epochs, and eight-fold subject-grouped evaluation; no training started.
 - [x] Record user approval of a 1 Hz high-pass; configuration unchanged and no training started.
 - [x] Record user approval to remove the 50 Hz notch; configuration unchanged and no training started.
-- [ ] Resolve the exact artifact-handling rules — awaits user approval.
-- [ ] Execute a predeclared real-data pilot — awaits filter/artifact approval and separate pilot approval.
+- [x] Record user approval of flatlines-only epoch rejection; residual amplitude/channel artifacts disclosed, configuration unchanged and no training started.
+- [ ] Execute a predeclared real-data pilot — awaits a specific pilot proposal and separate pilot-execution approval.
 - [ ] Execute the full STEW study — awaits pilot review and separate full-training approval; original pretrained backbone reproduction also requires weights/provenance. Calibration studies remain excluded under approved k=0-only scope.

@@ -1,6 +1,6 @@
 # Artifact rejection and epoch availability — corrected v2
 
-**No training was run. No rejection rule has been adopted.**
+**No training was run. Flatlines-only rejection was approved by the user on 2026-12-09 UTC; code and execution configuration remain unchanged.** Reject 2 s epochs overlapping confirmed raw flatline runs of at least 10 identical samples, without amplitude-based rejection or channel repair. Retain variable counts and all 48 subjects; residual amplitude and bad-channel artifacts remain limitations. The tables below are historical audit results for hypothetical calibration/test regions, not executed k=0 training results or full-recording retention counts.
 
 The supplied audit demeaned each recording, applied a 1–45 Hz zero-phase Butterworth filter (no notch), formed non-overlapping 2 s epochs, rejected epochs containing a confirmed raw flatline run of at least 10 samples, and evaluated maximum absolute filtered amplitude thresholds of 50, 100, and 200 raw units. This report tabulates flatline-only, 100, and 200 results. Units are putative microvolts, but TXT files have no unit header.
 

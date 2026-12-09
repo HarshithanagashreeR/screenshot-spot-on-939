@@ -6,7 +6,7 @@ No dataset is distributed or downloaded automatically. Obtain the STEW release l
 
 Use `python -m scripts.import_stew --archive /absolute/path/STEW_Dataset.zip --data-root "$HOME/quantummind-data" --set-active` or the dashboard's original-ZIP upload. The importer recognizes `subNN_lo.txt`, `subNN_hi.txt`, and `ratings.txt`; requires subjects 01–48 and both conditions; verifies 19,200 × 14 finite numeric values, 45 rating rows, and SHA-256 hashes; and preserves raw members byte-for-byte. It generates the manifest and integrity CSVs in private storage. Missing ratings for 05/24/42 stay missing and are not imputed. Only one recording is loaded for numeric inspection at a time. Import performs no filtering, rejection, or training.
 
-The 128 Hz rate and channel order come from release documentation; raw numeric recordings do not independently prove them. Binary lo/hi labels are experimental-condition proxies, not epoch-level subjective workload ratings. Methodology remains pending approval in `METHODOLOGY_REVIEW.md`.
+The 128 Hz rate and channel order come from release documentation; raw numeric recordings do not independently prove them. Binary lo/hi labels are experimental-condition proxies, not epoch-level subjective workload ratings. The k=0 direction, 1 Hz high-pass, notch removal, and flatlines-only rejection are approved in `METHODOLOGY_REVIEW.md`; pilot execution and full training remain unapproved.
 
 ## Custom manifest workflow
 
@@ -48,5 +48,7 @@ Expected protocol: 48 subjects; 14 channels; declared 128 Hz; two workload class
 Filtering: fourth-order 0.5–45 Hz Butterworth bandpass, zero-phase, within each recording; 50 Hz notch at Q=30. **Approved direction (2026-12-09): 1 Hz high-pass and no 50 Hz notch.** The execution configuration still contains the original 0.5–45 Hz bandpass and notch and has not been changed. Filtering occurs independently per recording, so it does not fit a cross-subject distribution. Incomplete epochs are discarded. Model tensors are channels × samples, while the scientific input convention is samples × channels.
 
 Per-fold channel standardization uses training epochs only. Latent standardization uses training embeddings only. Covariances use per-epoch Ledoit–Wolf estimation; affine-invariant tangent references are fitted only on training covariances. No test subject enters backbone training or hyperparameter tuning.
+
+**Approved artifact direction (2026-12-09):** reject 2 s epochs overlapping confirmed raw flatline runs of at least 10 identical samples. Apply no amplitude-based rejection or channel repair; retain variable counts and all 48 subjects, and report residual amplitude and bad-channel artifacts as limitations. This approval does not change the loader, training engine, or configuration and does not authorize training.
 
 The manifest mapping defines **condition-based binary workload labels**, not rating-derived thresholds. If the publication targets self-reported ratings rather than recording conditions, the label policy must be explicitly revised and verified before executing this protocol.
