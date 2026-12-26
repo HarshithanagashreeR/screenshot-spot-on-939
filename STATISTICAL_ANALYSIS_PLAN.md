@@ -71,6 +71,7 @@ Holm step-down, applied separately within each family: 3 primary, 3 secondary, 7
 
 ## 9. Safeguards
 
+- Pre-full-study step selected by the user on 2026-12-26: a training-only adequacy check at 30 epochs, once this plan is settled. Use training subjects only; do not touch held-out subjects or their data. Predeclare the check's subject split, model scope, seeds and adequacy criteria before execution. This choice does not authorize immediate training or the full study.
 - Hyperparameters, epochs and threshold are fixed before execution; no early stopping, no checkpoint selection, no tuning on held-out subjects. The final-epoch checkpoint is evaluated.
 - All statistics are computed from saved predictions by a script that does not import the training code, and are regenerated from the saved files in the verification step.
 - Unfavourable and null results are reported in full.
@@ -81,4 +82,4 @@ Holm step-down, applied separately within each family: 3 primary, 3 secondary, 7
 
 1. Approve, amend or reject this plan.
 2. Resolved: three neural training base seeds (42, 43, 44). The fold-offset and aggregation conventions above remain part of the proposed plan pending its final approval.
-3. Whether to run a training-only adequacy check before the full study.
+3. Resolved: perform a training-only, 30-epoch adequacy check before the full study, once the plan is settled and the check is predeclared.

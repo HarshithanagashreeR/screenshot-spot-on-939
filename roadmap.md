@@ -16,5 +16,7 @@
 - [x] Produce preprocessing and pilot verification reports; stop before full training for review of the actual pilot.
 - [x] Review the actual pilot from saved predictions and replayed checkpoints (`PILOT_REVIEW.md`); propose the subject-level analysis plan (`STATISTICAL_ANALYSIS_PLAN.md`); no model or training change.
 - [x] Record the user's selection of three neural training seeds (42, 43, 44); documentation only, no training started.
-- [ ] Statistical plan amendments, final approval and training-adequacy decision — awaiting the user.
+- [x] Record the user's selection of a training-only, 30-epoch adequacy check before full training, once the plan is settled; no training started.
+- [ ] Statistical plan amendments and final approval — awaiting the user.
+- [ ] Predeclare and execute the training-only, 30-epoch adequacy check — waits for the settled plan; held-out subjects must remain untouched.
 - [ ] Execute the full STEW study — awaits review of the actual pilot, a predeclared subject-level statistical plan and separate full-training approval; persistent private execution storage is required, and original pretrained backbone reproduction also requires weights/provenance. Calibration studies remain excluded under approved k=0-only scope.
