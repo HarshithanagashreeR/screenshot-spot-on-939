@@ -1,6 +1,6 @@
 # QuantumMind subject-level statistical analysis plan (APPROVED WITH AMENDMENTS 2026-12-26 — not implemented)
 
-Proposed 2026-12-26 UTC, before any full-study result exists, and approved by the user the same day with the amendments recorded below (three seeds, training-only adequacy check, three headline metrics, revised primary comparison family, two separate cohorts, verification before any retraining). It replaces the fold-level Wilcoxon analysis currently in `backend/evaluation/metrics.py`, which has not yet been changed. The plan is frozen except for the definition of the strict sensitivity cohort (section 10), which is still open; any later deviation must be reported. Approval of this plan does not authorize training.
+Proposed 2026-12-26 UTC, before any full-study result exists, and approved by the user the same day with the amendments recorded below (three seeds, training-only adequacy check, three headline metrics, revised primary comparison family, a single 48-subject cohort, verification before any retraining). It replaces the fold-level Wilcoxon analysis currently in `backend/evaluation/metrics.py`, which has not yet been changed. The plan is frozen; any later deviation must be reported. Approval of this plan does not authorize training.
 
 ## Design recap (already approved)
 
@@ -80,13 +80,9 @@ Holm step-down, applied separately within each family: 3 primary, 3 secondary, 7
 - No power analysis is claimed: the pilot (two test subjects) gives no usable variance estimate. With n = 48 small differences may go undetected; this is stated as a limitation.
 - Claims are limited to condition-proxy labels (rest vs SIMKAP), a noiseless simulator and STEW; no quantum-advantage claim.
 
-## 10. Cohorts (user amendment 2026-12-26)
+## 10. Cohort (user decision 2026-12-26)
 
-Two cohorts are analysed and reported separately. Their results are never pooled, averaged, or placed in one table without a cohort label, and no statistic is computed across them.
-
-- Policy 1 (primary, confirmatory): all 48 subjects under the approved flatlines-only rule. Every confirmatory statement comes from this cohort.
-- Strict ±150 sensitivity cohort (exploratory): requested by the user as 42 subjects. This cohort is NOT YET DEFINED in the project. The specification never stated what ±150 measures, and the 42-subject count has not been reproduced from the data: the existing audit tabulated only 50, 100 and 200 raw-unit thresholds on filtered amplitude, under a different retention criterion. Before it can be run, the rule must be fixed in writing (quantity thresholded, units, whether it is applied to raw or filtered signal, whether it rejects epochs or whole subjects, and the minimum a subject needs to stay in). The cohort membership is then derived from the data by that rule and reported as found, whether or not it equals 42; it is never adjusted to reach a target count. This supersedes the earlier exclusion of ±150 studies only once that definition is approved.
-- The sensitivity cohort reuses the same folds, seeds, models and tests, restricted to its subjects, and carries no confirmatory weight.
+One cohort only: Policy 1, all 48 subjects under the approved flatlines-only rule. The user first requested a separate strict ±150 sensitivity cohort of 42 subjects and then, the same day, chose to skip it because its rule was never defined and the 42-subject count could not be reproduced from the data. No ±150 analysis is implemented, run or reported, and no 42-subject result exists.
 
 ## 11. Order of work (user amendment 2026-12-26)
 
@@ -98,7 +94,7 @@ Original results, configurations, logs and the pilot artifacts are preserved unc
 
 ## Decisions needed
 
-1. Open: the exact definition of the strict ±150 sensitivity cohort (section 10).
+1. Resolved: the strict ±150 sensitivity cohort is skipped; only the 48-subject primary analysis is run.
 2. Resolved: three training base seeds (42, 43, 44).
 3. Resolved: training-only, 30-epoch adequacy check before the full study, after verification and predeclaration.
 4. Resolved: headline metrics, primary comparison family, Wilcoxon with Holm–Bonferroni, 10,000-resample paired bootstrap, 48 subjects as the independent units, eight subject-grouped folds.
