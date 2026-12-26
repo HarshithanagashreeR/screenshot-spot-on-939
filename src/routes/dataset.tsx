@@ -72,6 +72,17 @@ function DatasetPage() {
         This is the saved result of importing the real archive through the research service. Raw EEG files are kept
         unchanged outside the source repository; only their manifest and checksums are stored here.
       </Banner>
+      <p className="field-note">
+        Source: W. L. Lim, O. Sourina and L. P. Wang,{" "}
+        <a
+          href="https://ieee-dataport.org/open-access/stew-simultaneous-task-eeg-workload-dataset"
+          className="table-link"
+          rel="noreferrer"
+        >
+          STEW: Simultaneous Task EEG Workload Dataset
+        </a>
+        , IEEE DataPort, Creative Commons Attribution. Raw recordings are not redistributed here.
+      </p>
       <div className="stats-row">
         <StatCard label="Verified subjects" value={String(dataset.subject_count)} suffix="/ 48" note="Both conditions present for every subject" />
         <StatCard label="Recordings" value={String(dataset.recording_count)} suffix="files" note={`${dataset.channels} channels · ${dataset.sampling_hz} Hz · 150 s each`} />
