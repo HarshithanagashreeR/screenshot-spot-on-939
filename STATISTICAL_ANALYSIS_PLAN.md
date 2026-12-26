@@ -56,9 +56,9 @@ Holm step-down, applied separately within each family: 3 primary, 3 secondary, 7
 ## 7. Random seeds
 
 - Fold partition: seed 42, fixed, never varied.
-- Model training seed: 42 + fold index (already approved).
+- Neural training repetitions: three base seeds, 42, 43 and 44 (user-selected 2026-12-26). Retaining the proposed fold-offset convention, the actual training seed is base seed + zero-based fold index; record both values for each run.
 - Bootstrap and permutation RNG: 42.
-- Open decision: seed repetition for the five neural models. Proposed: train each with seeds 42, 43 and 44 (offsets added to 42 + fold), average each subject's metric over seeds before any test, and report the between-seed SD. This roughly triples neural compute. The alternative is a single seed with seed variability declared as an unmeasured limitation.
+- Seed-count decision resolved: use three repetitions for the neural models. The proposed aggregation remains to average each subject's metric over repetitions before any test and report the between-seed SD. Repetitions are not independent experimental units. This roughly triples neural compute; the remaining plan amendments and execution approval are still pending.
 
 ## 8. Subject-level variability
 
@@ -80,5 +80,5 @@ Holm step-down, applied separately within each family: 3 primary, 3 secondary, 7
 ## Decisions needed
 
 1. Approve, amend or reject this plan.
-2. One seed or three seeds for neural models.
+2. Resolved: three neural training base seeds (42, 43, 44). The fold-offset and aggregation conventions above remain part of the proposed plan pending its final approval.
 3. Whether to run a training-only adequacy check before the full study.
