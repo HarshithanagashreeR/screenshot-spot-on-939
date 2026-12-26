@@ -1,0 +1,3157 @@
+{
+ "generated_at": "2026-12-26T12:48:51+00:00",
+ "source_commit": "826fc7967152dabf16cd17e35bf541475765eeff",
+ "sources": [
+  {
+   "path": "dataset_manifest.csv",
+   "sha256": "d8df166db03af37fea20f53bb168c37b66453f1d5427440ed56fa8662da34f59",
+   "bytes": 21217
+  },
+  {
+   "path": "dataset_hashes.csv",
+   "sha256": "554e794e1366c1fd2b85c19de4a1e0bda8ae25947596f0f07816ce428bc06072",
+   "bytes": 9815
+  },
+  {
+   "path": "pilot_review_audit.json",
+   "sha256": "48bb1e0271bc7e22f2b1521bd8b8204d9242424da77a3939acee8eff2a701519",
+   "bytes": 22327
+  },
+  {
+   "path": "configs/experiment.yaml",
+   "sha256": "ef31506993520de525cae5cb2789bdc65d86ef6b46e65eaedabaa5bc3200eeef",
+   "bytes": 512
+  },
+  {
+   "path": "requirements.lock",
+   "sha256": "c024dcbdf7c72f46835b3ac92a001189b663e5777293457ebb22e0e1aba8ef4b",
+   "bytes": 1149
+  },
+  {
+   "path": "STATISTICAL_ANALYSIS_PLAN.md",
+   "sha256": "4b5969daed2169f297dd753419bd83a04c638e5f4d9c0f01cd4235f2f51e2fd2",
+   "bytes": 9290
+  },
+  {
+   "path": "PILOT_PREDECLARATION.md",
+   "sha256": "4d24b5965eeb4226487dc3a34357e48dde248d330e41bd7f9467794b20d84bfd",
+   "bytes": 3246
+  }
+ ],
+ "dataset": {
+  "name": "STEW (Simultaneous Task EEG Workload)",
+  "validated_at": "2026-12-09T20:48:38Z",
+  "subject_count": 48,
+  "recording_count": 96,
+  "channels": 14,
+  "channel_names": [
+   "AF3",
+   "F7",
+   "F3",
+   "FC5",
+   "T7",
+   "P7",
+   "O1",
+   "O2",
+   "P8",
+   "T8",
+   "FC6",
+   "F4",
+   "F8",
+   "AF4"
+  ],
+  "sampling_hz": 128,
+  "samples_per_recording": 19200,
+  "rated_subjects": 45,
+  "missing_rating_subjects": [
+   "05",
+   "24",
+   "42"
+  ],
+  "flatline_segments": 259,
+  "recordings_with_flatlines": 39,
+  "hashes_total": 98,
+  "hashes_verified_in_pilot_review": 98,
+  "other_files": [
+   {
+    "file": "manifest.json",
+    "sha256": "8f4c70faed45b7a548641139a8e1d53dee073ba0e235316e7dde8dc275f02d73",
+    "bytes": 9022,
+    "role": "generated_manifest"
+   },
+   {
+    "file": "ratings.txt",
+    "sha256": "00ace7ccfdee57aaf88c6e1153380acf3064beb6aab20e2f52d274cd2991e420",
+    "bytes": 440,
+    "role": "ratings"
+   }
+  ],
+  "recordings": [
+   {
+    "subject": "01",
+    "condition": "lo",
+    "file": "sub01_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 2,
+    "flatline_segments": 4,
+    "max_flatline_samples": 31,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "b02b208f1bcd01fdbb786cef75bc084088fed481b3d59d5d733b4380d76f2372",
+    "bytes": 4339200
+   },
+   {
+    "subject": "01",
+    "condition": "hi",
+    "file": "sub01_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 8,
+    "flatline_segments": 4,
+    "max_flatline_samples": 111,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "634016a62f4b25f511aeeac64d5047d144beb8d166da72ed0673969140e958c1",
+    "bytes": 4339200
+   },
+   {
+    "subject": "02",
+    "condition": "lo",
+    "file": "sub02_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 0,
+    "max_flatline_samples": 6,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "236da773b8d9d0cac6bc9488c75a90b30adb454d47e693a11de4a23f432e22bf",
+    "bytes": 4339200
+   },
+   {
+    "subject": "02",
+    "condition": "hi",
+    "file": "sub02_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 5,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "09a4988ab633dae41a3814556eb195f194450dfa2b2ef0cb9de6585f4364900a",
+    "bytes": 4339200
+   },
+   {
+    "subject": "03",
+    "condition": "lo",
+    "file": "sub03_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 1,
+    "max_flatline_samples": 288,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "81caa22ad89e6a8ac838c04f5b3949fd1ec77dc719e8abdaf3e56cf4cc2e08cd",
+    "bytes": 4339200
+   },
+   {
+    "subject": "03",
+    "condition": "hi",
+    "file": "sub03_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 5,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "5abaa4e0dba45ae06364c6e2ea73dc1237de7bf4ebd8854df449d1928a87beea",
+    "bytes": 4339200
+   },
+   {
+    "subject": "04",
+    "condition": "lo",
+    "file": "sub04_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 2,
+    "flatline_segments": 0,
+    "max_flatline_samples": 6,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "ce959a84d3c31f4cf423756baded9a1326e6465f779e5c54d0f418bb2c5fba99",
+    "bytes": 4339200
+   },
+   {
+    "subject": "04",
+    "condition": "hi",
+    "file": "sub04_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 5,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "aa8d1aa6d0368a08cd8b2d16f5b8736f16631e5fbb86d144336d1898d7e7a65d",
+    "bytes": 4339200
+   },
+   {
+    "subject": "05",
+    "condition": "lo",
+    "file": "sub05_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": null,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "3982d7e6bd1b0b2904fc4e1a16205904c3a02ed4ec7f5bbd0116740fc9bcbb30",
+    "bytes": 4339200
+   },
+   {
+    "subject": "05",
+    "condition": "hi",
+    "file": "sub05_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": null,
+    "flatline_segments": 1,
+    "max_flatline_samples": 12,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "164b5877adfdb448b88ae6213eb34500acda324dcc280742115829993b88c672",
+    "bytes": 4339200
+   },
+   {
+    "subject": "06",
+    "condition": "lo",
+    "file": "sub06_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 4,
+    "flatline_segments": 0,
+    "max_flatline_samples": 9,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "6dd475b7a836dd3f6a81f3dae49d8279d3ea75d8f503f9055c456c522a405149",
+    "bytes": 4339200
+   },
+   {
+    "subject": "06",
+    "condition": "hi",
+    "file": "sub06_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 7,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "344b7e87cc10f049f9a89a9f2e02b02b96638f93116a1609cd3fa9824013339c",
+    "bytes": 4339200
+   },
+   {
+    "subject": "07",
+    "condition": "lo",
+    "file": "sub07_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 0,
+    "max_flatline_samples": 6,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "063ba026e459332c97ea9bbbb483537715d4b765c4fb41c123614bd0ee2f0e1c",
+    "bytes": 4339200
+   },
+   {
+    "subject": "07",
+    "condition": "hi",
+    "file": "sub07_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 5,
+    "flatline_segments": 1,
+    "max_flatline_samples": 10,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "c9ea94ccef1d3c42657fa059078a94d43612019deb84ade05f5ce115022a8009",
+    "bytes": 4339200
+   },
+   {
+    "subject": "08",
+    "condition": "lo",
+    "file": "sub08_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 3,
+    "flatline_segments": 4,
+    "max_flatline_samples": 13,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "424c2075dc1ee7a046e3a955506232ac630a2ff27d180dbccfa338f3bbb52def",
+    "bytes": 4339200
+   },
+   {
+    "subject": "08",
+    "condition": "hi",
+    "file": "sub08_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 7,
+    "flatline_segments": 1,
+    "max_flatline_samples": 39,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "f20e353e0dc7197cb8107c61203847a66bd866b106bb57bfa35b6faa1627d81b",
+    "bytes": 4339200
+   },
+   {
+    "subject": "09",
+    "condition": "lo",
+    "file": "sub09_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 0,
+    "max_flatline_samples": 4,
+    "flags": [],
+    "sha256": "08a7647734186b523ce4af83ba3e7e28cc189f42fd7fa7f48382e6ebd4d03cfd",
+    "bytes": 4339200
+   },
+   {
+    "subject": "09",
+    "condition": "hi",
+    "file": "sub09_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 7,
+    "flatline_segments": 0,
+    "max_flatline_samples": 6,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "ebbf9eb67eccde21280556cca8edd84dabbb74e82a854dee52955fab4bfaaada",
+    "bytes": 4339200
+   },
+   {
+    "subject": "10",
+    "condition": "lo",
+    "file": "sub10_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 4,
+    "max_flatline_samples": 18,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "06d88fb5a4715b3b2b1a04801202e323bd014c9f8bdedd2fd3b31ee441d8d3f7",
+    "bytes": 4339200
+   },
+   {
+    "subject": "10",
+    "condition": "hi",
+    "file": "sub10_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 6,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "58cfa15998f66d493402930f9fd06c2181eb21ebe6910ecf08e981819f117ac3",
+    "bytes": 4339200
+   },
+   {
+    "subject": "11",
+    "condition": "lo",
+    "file": "sub11_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "aac39bb65e1a2a8e931a4ff534a330335705ce05c0fe1f84c997411fd860409f",
+    "bytes": 4339200
+   },
+   {
+    "subject": "11",
+    "condition": "hi",
+    "file": "sub11_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 5,
+    "flatline_segments": 1,
+    "max_flatline_samples": 13,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "446a9b4111e0084b61b96075054148cdd166f641ef6fdb62e2e7ae0a99479172",
+    "bytes": 4339200
+   },
+   {
+    "subject": "12",
+    "condition": "lo",
+    "file": "sub12_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "905d119132dce7d29d44369e502216825df53ceec45a2ba98a018528d22883bc",
+    "bytes": 4339200
+   },
+   {
+    "subject": "12",
+    "condition": "hi",
+    "file": "sub12_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 6,
+    "flatline_segments": 0,
+    "max_flatline_samples": 7,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "75168614d6f71c4d3b5e2f9b2677fe601771d04bc3ffe01fdb4b1e9ee8b2c5a3",
+    "bytes": 4339200
+   },
+   {
+    "subject": "13",
+    "condition": "lo",
+    "file": "sub13_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 2,
+    "flatline_segments": 2,
+    "max_flatline_samples": 13,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "d8c34c948a8d14a4a346e2db93a4d613acfbceace67a68e54e77c413cc3185ca",
+    "bytes": 4339200
+   },
+   {
+    "subject": "13",
+    "condition": "hi",
+    "file": "sub13_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 7,
+    "flatline_segments": 7,
+    "max_flatline_samples": 77,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "28862e1e20a533af33f05ef8244b41454f854ef0d1d82450ebd4ad2ab2026d85",
+    "bytes": 4339200
+   },
+   {
+    "subject": "14",
+    "condition": "lo",
+    "file": "sub14_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 2,
+    "flatline_segments": 1,
+    "max_flatline_samples": 92,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples"
+    ],
+    "sha256": "b720d282a301f9f94f9459ef3d5b2e4f333008734e143b0e1a780f22a5674a84",
+    "bytes": 4339200
+   },
+   {
+    "subject": "14",
+    "condition": "hi",
+    "file": "sub14_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 7,
+    "flatline_segments": 2,
+    "max_flatline_samples": 13,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "f901358b3af8cb9614a85107879e4e898c056f4a5c12b25b271429057a4dacc5",
+    "bytes": 4339200
+   },
+   {
+    "subject": "15",
+    "condition": "lo",
+    "file": "sub15_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 8,
+    "max_flatline_samples": 299,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "1cd986ab42a9471952197984517e07c1671331f59e85713f6fcb2b5d543363f9",
+    "bytes": 4339200
+   },
+   {
+    "subject": "15",
+    "condition": "hi",
+    "file": "sub15_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 6,
+    "flatline_segments": 1,
+    "max_flatline_samples": 10,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "38df0501e80b1665c92e0308522b10cef8083632d6f1dd7b87bfa62f2da7f3a0",
+    "bytes": 4339200
+   },
+   {
+    "subject": "16",
+    "condition": "lo",
+    "file": "sub16_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 2,
+    "flatline_segments": 2,
+    "max_flatline_samples": 25,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "21f165a3427cd622bc3ac51fce74edfcee384d8498014e6142e08612284d87ee",
+    "bytes": 4339200
+   },
+   {
+    "subject": "16",
+    "condition": "hi",
+    "file": "sub16_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 9,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "01bc8329408265504e48f6b1eaa4fadd1c06e1120c71998b388d0a167132b086",
+    "bytes": 4339200
+   },
+   {
+    "subject": "17",
+    "condition": "lo",
+    "file": "sub17_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 1,
+    "max_flatline_samples": 20,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "2622503efbd64aae00f0fea163ea960825e51ece1fd4af50718d1b4d90803883",
+    "bytes": 4339200
+   },
+   {
+    "subject": "17",
+    "condition": "hi",
+    "file": "sub17_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 9,
+    "flatline_segments": 0,
+    "max_flatline_samples": 6,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "2d1eefc3c582accb72700608d0950257e97202ee792a11bfcdb8407988ecf821",
+    "bytes": 4339200
+   },
+   {
+    "subject": "18",
+    "condition": "lo",
+    "file": "sub18_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 4,
+    "flatline_segments": 28,
+    "max_flatline_samples": 262,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "84729290404a890235e0d47761acc5c0b721b4981c822f589c235370936a3747",
+    "bytes": 4339200
+   },
+   {
+    "subject": "18",
+    "condition": "hi",
+    "file": "sub18_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 7,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "b9c2878a329ba75d69cff676c4284eaec75c8d04c9d6b103c891e514514b83fc",
+    "bytes": 4339200
+   },
+   {
+    "subject": "19",
+    "condition": "lo",
+    "file": "sub19_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 14,
+    "max_flatline_samples": 71,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples"
+    ],
+    "sha256": "ff7f7b7f5ea8ddeb90812eae898626bd76896234d513c3fb9d8f535a6979de2a",
+    "bytes": 4339200
+   },
+   {
+    "subject": "19",
+    "condition": "hi",
+    "file": "sub19_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 5,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "86c2f30d305489474c0f82ce131fa022fc6ba0ce243ff0ed39d401b95feb33e1",
+    "bytes": 4339200
+   },
+   {
+    "subject": "20",
+    "condition": "lo",
+    "file": "sub20_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 2,
+    "flatline_segments": 0,
+    "max_flatline_samples": 6,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "d2d2e0ce58ebeb941e24f8c2251dc5898a86aea1d50463372decfb05d2fede36",
+    "bytes": 4339200
+   },
+   {
+    "subject": "20",
+    "condition": "hi",
+    "file": "sub20_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 8,
+    "flatline_segments": 0,
+    "max_flatline_samples": 6,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "e9b789c57a67ffc2625a132f8037d7f4405837745086625d390f338fd3755404",
+    "bytes": 4339200
+   },
+   {
+    "subject": "21",
+    "condition": "lo",
+    "file": "sub21_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 3,
+    "max_flatline_samples": 14,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "6176ae9502d5c0d291d8e9f45a1502951b6bed283d115da619c5ff57ed88e351",
+    "bytes": 4339200
+   },
+   {
+    "subject": "21",
+    "condition": "hi",
+    "file": "sub21_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 6,
+    "flatline_segments": 0,
+    "max_flatline_samples": 8,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "bcdfb61347119cd6b038364cda3b6caa746a7b4d6a6b2b0489c79393525a2711",
+    "bytes": 4339200
+   },
+   {
+    "subject": "22",
+    "condition": "lo",
+    "file": "sub22_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 5,
+    "flatline_segments": 1,
+    "max_flatline_samples": 53,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "267b81753dd021992755b11e7f87c132cf4246ac81cbfa08767505f723be9af9",
+    "bytes": 4339200
+   },
+   {
+    "subject": "22",
+    "condition": "hi",
+    "file": "sub22_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 8,
+    "flatline_segments": 2,
+    "max_flatline_samples": 25,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "28dbb9539f1ce082a2fd96fe167f34435d65921056fd784d04e75d4ea9889a31",
+    "bytes": 4339200
+   },
+   {
+    "subject": "23",
+    "condition": "lo",
+    "file": "sub23_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "5934555dba9129ec95aaeea0e17c7e3241cf870a99e8d6cb4b7bf7c0daa10191",
+    "bytes": 4339200
+   },
+   {
+    "subject": "23",
+    "condition": "hi",
+    "file": "sub23_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 5,
+    "flatline_segments": 0,
+    "max_flatline_samples": 6,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "4f6ffa4e4b9f93298d248843f15c9897a8d981ac8489a00ef1255947904ed4e1",
+    "bytes": 4339200
+   },
+   {
+    "subject": "24",
+    "condition": "lo",
+    "file": "sub24_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": null,
+    "flatline_segments": 0,
+    "max_flatline_samples": 7,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "bbec3a8298840becf8575392fe36b6430024179bb350e31885f3e6219500126c",
+    "bytes": 4339200
+   },
+   {
+    "subject": "24",
+    "condition": "hi",
+    "file": "sub24_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": null,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "b64444af72581c285e4d042c5329b64845b1966f11c9240302d2a75c2e02daa4",
+    "bytes": 4339200
+   },
+   {
+    "subject": "25",
+    "condition": "lo",
+    "file": "sub25_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 2,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "4bf33fd93b1cdcbcaaf432b4be9475d00f47ba969039fea4b2cc38169494718e",
+    "bytes": 4339200
+   },
+   {
+    "subject": "25",
+    "condition": "hi",
+    "file": "sub25_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 4,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "9b03f835e55130b507707372fdd0ae74d0955abd6912804647e6cf47f50a7c50",
+    "bytes": 4339200
+   },
+   {
+    "subject": "26",
+    "condition": "lo",
+    "file": "sub26_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 1,
+    "max_flatline_samples": 16,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "21486d8dd428aa565ea7bd034c6932dffab593b5025ea0d24ed61578c5b216e7",
+    "bytes": 4339200
+   },
+   {
+    "subject": "26",
+    "condition": "hi",
+    "file": "sub26_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 8,
+    "flatline_segments": 9,
+    "max_flatline_samples": 254,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "a422dcc64284e9886c6182ba5995447ae94be134db88e16731119a031fbe0180",
+    "bytes": 4339200
+   },
+   {
+    "subject": "27",
+    "condition": "lo",
+    "file": "sub27_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 3,
+    "max_flatline_samples": 170,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "e29f4ec5513a19e8d0504d5e190bd0836ff0e3f11744cc76b43530e2e5a003d0",
+    "bytes": 4339200
+   },
+   {
+    "subject": "27",
+    "condition": "hi",
+    "file": "sub27_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 4,
+    "flatline_segments": 0,
+    "max_flatline_samples": 7,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "9a84bdf52f5d33844c54d3eacdce248744096e4f86b3a01c045d8bb8d152751d",
+    "bytes": 4339200
+   },
+   {
+    "subject": "28",
+    "condition": "lo",
+    "file": "sub28_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 2,
+    "flatline_segments": 0,
+    "max_flatline_samples": 6,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "ca9d58741ea63093a50875df0947a43072a480cc7c16abc18d164206f162696a",
+    "bytes": 4339200
+   },
+   {
+    "subject": "28",
+    "condition": "hi",
+    "file": "sub28_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 7,
+    "flatline_segments": 1,
+    "max_flatline_samples": 10,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "c7ec7f3021b075fbc3d6f2179e74681206bcf0137ec8b92e02695d38b62adaf2",
+    "bytes": 4339200
+   },
+   {
+    "subject": "29",
+    "condition": "lo",
+    "file": "sub29_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 3,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "909ebf458577c22cb259c2fcfae294946be615758fd6ad4b02b78939204af98f",
+    "bytes": 4339200
+   },
+   {
+    "subject": "29",
+    "condition": "hi",
+    "file": "sub29_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 6,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "75f9d8fb5274a3fba9cfcba47e5633853cc193ec8bc3ec2c5ebaed1b43af145b",
+    "bytes": 4339200
+   },
+   {
+    "subject": "30",
+    "condition": "lo",
+    "file": "sub30_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 3,
+    "max_flatline_samples": 15,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "33709788074d99f420f67cc741cc992b241219a4c10c2f06d452ed6be6b021a0",
+    "bytes": 4339200
+   },
+   {
+    "subject": "30",
+    "condition": "hi",
+    "file": "sub30_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 8,
+    "flatline_segments": 2,
+    "max_flatline_samples": 44,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "a5fab822b6624d794642041b5fa05e2c2decef1d6bf05637e79e0d63b29dd8b7",
+    "bytes": 4339200
+   },
+   {
+    "subject": "31",
+    "condition": "lo",
+    "file": "sub31_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "664e78181a2934f6fcef99b921a7efaecfae5682dde87cf975cd2a5f88732c8f",
+    "bytes": 4339200
+   },
+   {
+    "subject": "31",
+    "condition": "hi",
+    "file": "sub31_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 6,
+    "flatline_segments": 1,
+    "max_flatline_samples": 11,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "cbbff83e6778a7b197104368d436bb684b533fff77519408334483dacabc7d31",
+    "bytes": 4339200
+   },
+   {
+    "subject": "32",
+    "condition": "lo",
+    "file": "sub32_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 2,
+    "flatline_segments": 0,
+    "max_flatline_samples": 4,
+    "flags": [],
+    "sha256": "3c0c9000c4dbb34644bc87f9c68cbf207c4e3d445e440c24691c4e455715f6be",
+    "bytes": 4339200
+   },
+   {
+    "subject": "32",
+    "condition": "hi",
+    "file": "sub32_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 7,
+    "flatline_segments": 2,
+    "max_flatline_samples": 14,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "88202c3d45a9c49069b2220be5614ed60446500aa149df4628ef3342751e1b64",
+    "bytes": 4339200
+   },
+   {
+    "subject": "33",
+    "condition": "lo",
+    "file": "sub33_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 0,
+    "max_flatline_samples": 9,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "36be4afba617120a55ac3c5adaf6704d3360bd8544068c88b6741f6275b57862",
+    "bytes": 4339200
+   },
+   {
+    "subject": "33",
+    "condition": "hi",
+    "file": "sub33_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 5,
+    "flatline_segments": 76,
+    "max_flatline_samples": 421,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "298ae8889401c463b4cacf631d75df78f579168b8b1047e77357228d44f0380f",
+    "bytes": 4339200
+   },
+   {
+    "subject": "34",
+    "condition": "lo",
+    "file": "sub34_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 3,
+    "flatline_segments": 0,
+    "max_flatline_samples": 9,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "33646a6b2614b44b5189049c49665da4625ba5db15d10ff6f71d279bed8a1f66",
+    "bytes": 4339200
+   },
+   {
+    "subject": "34",
+    "condition": "hi",
+    "file": "sub34_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 9,
+    "flatline_segments": 19,
+    "max_flatline_samples": 240,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "07783c7809f0a8f09d13388104e862563da0f426d0bfee42f68bafc4b0839080",
+    "bytes": 4339200
+   },
+   {
+    "subject": "35",
+    "condition": "lo",
+    "file": "sub35_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 2,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "b313ea9ebbef2c2126f90b94145f8b691cf99cc40a7322bb2412fede3efce3e0",
+    "bytes": 4339200
+   },
+   {
+    "subject": "35",
+    "condition": "hi",
+    "file": "sub35_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 4,
+    "flatline_segments": 3,
+    "max_flatline_samples": 238,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "f5d52ec8b0737a09c6b00d4418e18d33a8fbd8d7221cabeeaa9b86b9ba1d4ba3",
+    "bytes": 4339200
+   },
+   {
+    "subject": "36",
+    "condition": "lo",
+    "file": "sub36_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 2,
+    "flatline_segments": 2,
+    "max_flatline_samples": 12,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "1116d0cba94fe7ed2b2e12d913185d9dff09b10cda02d83d9d3e7d1428c86db0",
+    "bytes": 4339200
+   },
+   {
+    "subject": "36",
+    "condition": "hi",
+    "file": "sub36_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 8,
+    "flatline_segments": 0,
+    "max_flatline_samples": 6,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "522e486bf9562d39d232c90530cbe93a0eefb2d773b9126ab68f1ffbad387cb2",
+    "bytes": 4339200
+   },
+   {
+    "subject": "37",
+    "condition": "lo",
+    "file": "sub37_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 3,
+    "flatline_segments": 0,
+    "max_flatline_samples": 4,
+    "flags": [],
+    "sha256": "fd3a26bdc47907159fa0266800b6b5c1e54949c58b78f5d1e97f488ff61b6595",
+    "bytes": 4339200
+   },
+   {
+    "subject": "37",
+    "condition": "hi",
+    "file": "sub37_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 8,
+    "flatline_segments": 0,
+    "max_flatline_samples": 4,
+    "flags": [],
+    "sha256": "f83618b49a4bd1b0e64f2ffbaf560c0f3b3e89259509ac745ec3c85167aac576",
+    "bytes": 4339200
+   },
+   {
+    "subject": "38",
+    "condition": "lo",
+    "file": "sub38_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "84aebaccd845e877d9c888336b0e871dfd27daa37ec59f845ffeb5a98360165f",
+    "bytes": 4339200
+   },
+   {
+    "subject": "38",
+    "condition": "hi",
+    "file": "sub38_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 5,
+    "flatline_segments": 0,
+    "max_flatline_samples": 6,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "b031cb2b2cb4e08206f2c2dd7cedfad0b106500d4a88e73064fef9e175af89fa",
+    "bytes": 4339200
+   },
+   {
+    "subject": "39",
+    "condition": "lo",
+    "file": "sub39_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 3,
+    "flatline_segments": 0,
+    "max_flatline_samples": 6,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "4c783b1adaf8ee66674f23d469e237678300e98d2afffceddabb6f42f4886af2",
+    "bytes": 4339200
+   },
+   {
+    "subject": "39",
+    "condition": "hi",
+    "file": "sub39_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 8,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "0dee8d1e71b45d538fb32bc404c368c025e9a1fc62508fbf44020a233a96c936",
+    "bytes": 4339200
+   },
+   {
+    "subject": "40",
+    "condition": "lo",
+    "file": "sub40_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "5f37ac5aa5a37811a75d558bf8912b7c421b5d6e450f35849e753fcee2f581c8",
+    "bytes": 4339200
+   },
+   {
+    "subject": "40",
+    "condition": "hi",
+    "file": "sub40_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 5,
+    "flatline_segments": 0,
+    "max_flatline_samples": 4,
+    "flags": [],
+    "sha256": "675db66026465b1d35e1465ac49a5b131636cc2f72179494814a834083f8b8cc",
+    "bytes": 4339200
+   },
+   {
+    "subject": "41",
+    "condition": "lo",
+    "file": "sub41_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 3,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "676361987e29f1991e2e1fe0c40d9d2f1234c29628c9b583d5a43e84a28d9066",
+    "bytes": 4339200
+   },
+   {
+    "subject": "41",
+    "condition": "hi",
+    "file": "sub41_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 6,
+    "flatline_segments": 0,
+    "max_flatline_samples": 4,
+    "flags": [],
+    "sha256": "0e1ab4fcbb08f2d1bcbf9621364a6f50e565575f57eae1b46f0c1a9e2450348a",
+    "bytes": 4339200
+   },
+   {
+    "subject": "42",
+    "condition": "lo",
+    "file": "sub42_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": null,
+    "flatline_segments": 3,
+    "max_flatline_samples": 19,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "0a6317bce5d50353d33093d920e267fe5abd7d5f2a789c6ec938364c053b423f",
+    "bytes": 4339200
+   },
+   {
+    "subject": "42",
+    "condition": "hi",
+    "file": "sub42_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": null,
+    "flatline_segments": 0,
+    "max_flatline_samples": 7,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "b6ce951655360cee74bd033b4e0d4cb986efb307899993e2babe0f9d9922e76e",
+    "bytes": 4339200
+   },
+   {
+    "subject": "43",
+    "condition": "lo",
+    "file": "sub43_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 1,
+    "max_flatline_samples": 64,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "d9aed6c4a6732de6a9984e1f7d5a5d6b8f5607f8f506ecd3f49607784b8a7787",
+    "bytes": 4339200
+   },
+   {
+    "subject": "43",
+    "condition": "hi",
+    "file": "sub43_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 7,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "8f504780bb279e02a5aa328ac9cfd89695aabf0a996f8298ad0cf1f1395677ae",
+    "bytes": 4339200
+   },
+   {
+    "subject": "44",
+    "condition": "lo",
+    "file": "sub44_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 3,
+    "flatline_segments": 3,
+    "max_flatline_samples": 325,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "fb76915f3cb48eda77c8c5e9093aa5506f9f2c31b82a06b34d3d280b37a43d36",
+    "bytes": 4339200
+   },
+   {
+    "subject": "44",
+    "condition": "hi",
+    "file": "sub44_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 8,
+    "flatline_segments": 36,
+    "max_flatline_samples": 197,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "96420c3b792f4e801bad17b05518ecaf8b7505cc5ad8a60af5858404d8462c2f",
+    "bytes": 4339200
+   },
+   {
+    "subject": "45",
+    "condition": "lo",
+    "file": "sub45_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 0,
+    "max_flatline_samples": 6,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "64851e5e7c7d88f9a34dc061af2aa5fa501499b3d0420368bb46b7cf4fb06b50",
+    "bytes": 4339200
+   },
+   {
+    "subject": "45",
+    "condition": "hi",
+    "file": "sub45_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 8,
+    "flatline_segments": 0,
+    "max_flatline_samples": 7,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "47a03b11df649fcc6d350e9b642f29a8c64cd6ed84719a68c4e3b953ea8b637e",
+    "bytes": 4339200
+   },
+   {
+    "subject": "46",
+    "condition": "lo",
+    "file": "sub46_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 2,
+    "flatline_segments": 0,
+    "max_flatline_samples": 8,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "8d3ad4c6ea641a6664edcee087a287339d46bc8b1499a0b288f7449739e534e4",
+    "bytes": 4339200
+   },
+   {
+    "subject": "46",
+    "condition": "hi",
+    "file": "sub46_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 7,
+    "flatline_segments": 0,
+    "max_flatline_samples": 5,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "debd11300693be7aa4c9ed38ce46207677a19cd9c537c598edacf13df927b522",
+    "bytes": 4339200
+   },
+   {
+    "subject": "47",
+    "condition": "lo",
+    "file": "sub47_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 0,
+    "max_flatline_samples": 4,
+    "flags": [],
+    "sha256": "7c39a8e0e397e2fbd0c366662b90a7caff0d8f68f857a055c8886c47ae7cfeef",
+    "bytes": 4339200
+   },
+   {
+    "subject": "47",
+    "condition": "hi",
+    "file": "sub47_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 8,
+    "flatline_segments": 0,
+    "max_flatline_samples": 4,
+    "flags": [],
+    "sha256": "c22a7153fd8d7888d44a15d954fd60faf9f5d214417594e288e73b24d59f6d4b",
+    "bytes": 4339200
+   },
+   {
+    "subject": "48",
+    "condition": "lo",
+    "file": "sub48_lo.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 1,
+    "flatline_segments": 1,
+    "max_flatline_samples": 20,
+    "flags": [
+     "confirmed_flatline_run_at_least_10_samples",
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "de3a1648d598da8eb690fc10f78b0a712321fa4362cf5e14f077a8e3e3db8c8b",
+    "bytes": 4339200
+   },
+   {
+    "subject": "48",
+    "condition": "hi",
+    "file": "sub48_hi.txt",
+    "samples": 19200,
+    "channels": 14,
+    "sampling_hz": 128,
+    "missing_values": 0,
+    "rating": 7,
+    "flatline_segments": 0,
+    "max_flatline_samples": 6,
+    "flags": [
+     "brief_quantization_hold_5_to_9_samples"
+    ],
+    "sha256": "316e8dea2477c39a29942eb4d141c605be5663f28cfa941f034b7e49acd1dc07",
+    "bytes": 4339200
+   }
+  ],
+  "archive": {
+   "name": "STEW_Dataset.zip",
+   "bytes": 54811358,
+   "sha256": "539aeb2c307b267548278638b2fcba16b205ce107775b7dd5b88f639367bee1d"
+  },
+  "fingerprint": "7de80abb9401466c908b6b005aead34076e5f77c136c959578bd1c27b25020ef",
+  "preprocessing": {
+   "source": "preprocessing_subject_summary.csv in the verified pilot bundle",
+   "source_sha256": "8d7c460f32ae37675ef6c0358f0d25947b8a040dee80a4d0e2dbc60872064bb3",
+   "original_epochs": 7200,
+   "rejected_epochs": 148,
+   "usable_epochs": 7052,
+   "lo_epochs": 3525,
+   "hi_epochs": 3527,
+   "subjects": [
+    {
+     "subject": "01",
+     "original": 150,
+     "rejected": 8,
+     "usable": 142,
+     "lo": 73,
+     "hi": 69
+    },
+    {
+     "subject": "02",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "03",
+     "original": 150,
+     "rejected": 2,
+     "usable": 148,
+     "lo": 73,
+     "hi": 75
+    },
+    {
+     "subject": "04",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "05",
+     "original": 150,
+     "rejected": 1,
+     "usable": 149,
+     "lo": 75,
+     "hi": 74
+    },
+    {
+     "subject": "06",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "07",
+     "original": 150,
+     "rejected": 1,
+     "usable": 149,
+     "lo": 75,
+     "hi": 74
+    },
+    {
+     "subject": "08",
+     "original": 150,
+     "rejected": 5,
+     "usable": 145,
+     "lo": 71,
+     "hi": 74
+    },
+    {
+     "subject": "09",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "10",
+     "original": 150,
+     "rejected": 4,
+     "usable": 146,
+     "lo": 71,
+     "hi": 75
+    },
+    {
+     "subject": "11",
+     "original": 150,
+     "rejected": 1,
+     "usable": 149,
+     "lo": 75,
+     "hi": 74
+    },
+    {
+     "subject": "12",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "13",
+     "original": 150,
+     "rejected": 5,
+     "usable": 145,
+     "lo": 73,
+     "hi": 72
+    },
+    {
+     "subject": "14",
+     "original": 150,
+     "rejected": 3,
+     "usable": 147,
+     "lo": 74,
+     "hi": 73
+    },
+    {
+     "subject": "15",
+     "original": 150,
+     "rejected": 8,
+     "usable": 142,
+     "lo": 68,
+     "hi": 74
+    },
+    {
+     "subject": "16",
+     "original": 150,
+     "rejected": 1,
+     "usable": 149,
+     "lo": 74,
+     "hi": 75
+    },
+    {
+     "subject": "17",
+     "original": 150,
+     "rejected": 1,
+     "usable": 149,
+     "lo": 74,
+     "hi": 75
+    },
+    {
+     "subject": "18",
+     "original": 150,
+     "rejected": 25,
+     "usable": 125,
+     "lo": 50,
+     "hi": 75
+    },
+    {
+     "subject": "19",
+     "original": 150,
+     "rejected": 1,
+     "usable": 149,
+     "lo": 74,
+     "hi": 75
+    },
+    {
+     "subject": "20",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "21",
+     "original": 150,
+     "rejected": 3,
+     "usable": 147,
+     "lo": 72,
+     "hi": 75
+    },
+    {
+     "subject": "22",
+     "original": 150,
+     "rejected": 3,
+     "usable": 147,
+     "lo": 74,
+     "hi": 73
+    },
+    {
+     "subject": "23",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "24",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "25",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "26",
+     "original": 150,
+     "rejected": 10,
+     "usable": 140,
+     "lo": 74,
+     "hi": 66
+    },
+    {
+     "subject": "27",
+     "original": 150,
+     "rejected": 4,
+     "usable": 146,
+     "lo": 71,
+     "hi": 75
+    },
+    {
+     "subject": "28",
+     "original": 150,
+     "rejected": 1,
+     "usable": 149,
+     "lo": 75,
+     "hi": 74
+    },
+    {
+     "subject": "29",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "30",
+     "original": 150,
+     "rejected": 4,
+     "usable": 146,
+     "lo": 72,
+     "hi": 74
+    },
+    {
+     "subject": "31",
+     "original": 150,
+     "rejected": 1,
+     "usable": 149,
+     "lo": 75,
+     "hi": 74
+    },
+    {
+     "subject": "32",
+     "original": 150,
+     "rejected": 2,
+     "usable": 148,
+     "lo": 75,
+     "hi": 73
+    },
+    {
+     "subject": "33",
+     "original": 150,
+     "rejected": 16,
+     "usable": 134,
+     "lo": 75,
+     "hi": 59
+    },
+    {
+     "subject": "34",
+     "original": 150,
+     "rejected": 17,
+     "usable": 133,
+     "lo": 75,
+     "hi": 58
+    },
+    {
+     "subject": "35",
+     "original": 150,
+     "rejected": 4,
+     "usable": 146,
+     "lo": 75,
+     "hi": 71
+    },
+    {
+     "subject": "36",
+     "original": 150,
+     "rejected": 2,
+     "usable": 148,
+     "lo": 73,
+     "hi": 75
+    },
+    {
+     "subject": "37",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "38",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "39",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "40",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "41",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "42",
+     "original": 150,
+     "rejected": 3,
+     "usable": 147,
+     "lo": 72,
+     "hi": 75
+    },
+    {
+     "subject": "43",
+     "original": 150,
+     "rejected": 1,
+     "usable": 149,
+     "lo": 74,
+     "hi": 75
+    },
+    {
+     "subject": "44",
+     "original": 150,
+     "rejected": 10,
+     "usable": 140,
+     "lo": 69,
+     "hi": 71
+    },
+    {
+     "subject": "45",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "46",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "47",
+     "original": 150,
+     "rejected": 0,
+     "usable": 150,
+     "lo": 75,
+     "hi": 75
+    },
+    {
+     "subject": "48",
+     "original": 150,
+     "rejected": 1,
+     "usable": 149,
+     "lo": 74,
+     "hi": 75
+    }
+   ]
+  }
+ },
+ "config": {
+  "seed": 42,
+  "folds": 8,
+  "expected_subjects": 48,
+  "sampling_hz": 128,
+  "channels": 14,
+  "epoch_seconds": 2,
+  "classes": 2,
+  "bandpass": [
+   1.0,
+   45.0
+  ],
+  "notch_hz": null,
+  "recording_samples": 19200,
+  "artifact_policy": "flatlines_only",
+  "flatline_samples": 10,
+  "calibration_k": 0,
+  "calibration_policy": "zero_calibration",
+  "sensitivity_offset": null,
+  "backbone_source": "train_per_fold",
+  "epochs": 30,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "models": [
+   "QM-AdapNet-Lite",
+   "Unentangled-VQC",
+   "MLP-Adapter-44",
+   "RBF-SVM-TS",
+   "Riemannian-TS-LogReg",
+   "LogReg-6D",
+   "EEGNet-EndToEnd"
+  ]
+ },
+ "plan": {
+  "path": "STATISTICAL_ANALYSIS_PLAN.md",
+  "commit": "826fc79",
+  "frozen_at": "2026-12-26T12:41:11Z",
+  "sha256": "4b5969daed2169f297dd753419bd83a04c638e5f4d9c0f01cd4235f2f51e2fd2"
+ },
+ "folds": [
+  {
+   "fold": 1,
+   "test_subjects": [
+    "25",
+    "27",
+    "28",
+    "38",
+    "41",
+    "44"
+   ],
+   "train_subjects": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "26",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "39",
+    "40",
+    "42",
+    "43",
+    "45",
+    "46",
+    "47",
+    "48"
+   ]
+  },
+  {
+   "fold": 2,
+   "test_subjects": [
+    "04",
+    "05",
+    "09",
+    "13",
+    "20",
+    "26"
+   ],
+   "train_subjects": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "07",
+    "08",
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48"
+   ]
+  },
+  {
+   "fold": 3,
+   "test_subjects": [
+    "07",
+    "14",
+    "18",
+    "34",
+    "40",
+    "46"
+   ],
+   "train_subjects": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "15",
+    "16",
+    "17",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "47",
+    "48"
+   ]
+  },
+  {
+   "fold": 4,
+   "test_subjects": [
+    "10",
+    "16",
+    "17",
+    "30",
+    "33",
+    "47"
+   ],
+   "train_subjects": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "31",
+    "32",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "48"
+   ]
+  },
+  {
+   "fold": 5,
+   "test_subjects": [
+    "01",
+    "06",
+    "12",
+    "31",
+    "32",
+    "35"
+   ],
+   "train_subjects": [
+    "02",
+    "03",
+    "04",
+    "05",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "33",
+    "34",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48"
+   ]
+  },
+  {
+   "fold": 6,
+   "test_subjects": [
+    "02",
+    "03",
+    "22",
+    "36",
+    "37",
+    "45"
+   ],
+   "train_subjects": [
+    "01",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "46",
+    "47",
+    "48"
+   ]
+  },
+  {
+   "fold": 7,
+   "test_subjects": [
+    "11",
+    "19",
+    "23",
+    "24",
+    "42",
+    "48"
+   ],
+   "train_subjects": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "20",
+    "21",
+    "22",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47"
+   ]
+  },
+  {
+   "fold": 8,
+   "test_subjects": [
+    "08",
+    "15",
+    "21",
+    "29",
+    "39",
+    "43"
+   ],
+   "train_subjects": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "40",
+    "41",
+    "42",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48"
+   ]
+  }
+ ],
+ "models": {
+  "QM-AdapNet-Lite": {
+   "total": 44,
+   "shared": 31,
+   "adaptive": 13,
+   "basis": "instantiated from backend/models/qm_adapnet_lite.py",
+   "source": "backend/models/qm_adapnet_lite.py"
+  },
+  "Unentangled-VQC": {
+   "total": 44,
+   "shared": 31,
+   "adaptive": 13,
+   "basis": "instantiated from backend/models/unentangled_vqc.py",
+   "source": "backend/models/unentangled_vqc.py"
+  },
+  "MLP-Adapter-44": {
+   "total": 44,
+   "basis": "instantiated from backend/models/mlp_adapter.py",
+   "source": "backend/models/mlp_adapter.py"
+  },
+  "EEGNet-EndToEnd": {
+   "total": 2109,
+   "basis": "instantiated from backend/models/eegnet.py",
+   "source": "backend/models/eegnet.py"
+  },
+  "Riemannian-TS-LogReg": {
+   "total": 106,
+   "basis": "fitted coefficients counted in the verified pilot checkpoint (105 tangent features + intercept)",
+   "source": "backend/models/classical_baselines.py"
+  },
+  "LogReg-6D": {
+   "total": null,
+   "basis": "6 coefficients + 1 intercept by construction; not yet counted from a fitted checkpoint",
+   "source": "backend/models/classical_baselines.py"
+  },
+  "RBF-SVM-TS": {
+   "total": null,
+   "basis": "non-parametric: support vectors are determined by fitting; no fixed count",
+   "source": "backend/models/classical_baselines.py"
+  }
+ },
+ "pilot": {
+  "id": "pilot-2026-12-09",
+  "created_at": "2026-12-09T21:00:50.679328+00:00",
+  "status": "completed",
+  "git_sha": "f063f1ea4f01a2c310412f6c0fb7d7dc3c61e37c",
+  "seed": 42,
+  "training_epochs": 1,
+  "train_subjects": [
+   "02",
+   "03",
+   "04",
+   "05",
+   "07",
+   "08"
+  ],
+  "test_subjects": [
+   "01",
+   "06"
+  ],
+  "train_epochs": 891,
+  "test_epochs": 292,
+  "subject_overlap": 0,
+  "epoch_overlap": 0,
+  "models": {
+   "Riemannian-TS-LogReg": {
+    "per_subject": {
+     "01": {
+      "epochs": 142,
+      "class_0": 73,
+      "class_1": 69,
+      "balanced_accuracy": 0.36877109390510227,
+      "macro_f1": 0.2803118908382066,
+      "roc_auc": 0.41929720071471116,
+      "sensitivity": 0.7101449275362319,
+      "specificity": 0.0273972602739726,
+      "confusion_matrix_tn_fp_fn_tp": [
+       2,
+       71,
+       20,
+       49
+      ]
+     },
+     "06": {
+      "epochs": 150,
+      "class_0": 75,
+      "class_1": 75,
+      "balanced_accuracy": 0.6,
+      "macro_f1": 0.5296822742474916,
+      "roc_auc": 0.7367111111111111,
+      "sensitivity": 0.9866666666666667,
+      "specificity": 0.21333333333333335,
+      "confusion_matrix_tn_fp_fn_tp": [
+       16,
+       59,
+       1,
+       74
+      ]
+     }
+    },
+    "subject_mean": {
+     "balanced_accuracy": 0.4843855469525511,
+     "macro_f1": 0.4049970825428491,
+     "roc_auc": 0.5780041559129111,
+     "sensitivity": 0.8484057971014494,
+     "specificity": 0.12036529680365297
+    },
+    "pooled": {
+     "epochs": 292,
+     "class_0": 148,
+     "class_1": 144,
+     "balanced_accuracy": 0.4878941441441441,
+     "macro_f1": 0.40608036207384257,
+     "roc_auc": 0.5792042042042043,
+     "sensitivity": 0.8541666666666666,
+     "specificity": 0.12162162162162163,
+     "confusion_matrix_tn_fp_fn_tp": [
+      18,
+      130,
+      21,
+      123
+     ]
+    },
+    "prediction_rows": 292,
+    "label_mismatches": 0,
+    "checkpoint_replay": {
+     "epochs": 292,
+     "max_absolute_probability_error": 0.0,
+     "bitwise_identical": true,
+     "prediction_mismatches": 0
+    }
+   },
+   "QM-AdapNet-Lite": {
+    "per_subject": {
+     "01": {
+      "epochs": 142,
+      "class_0": 73,
+      "class_1": 69,
+      "balanced_accuracy": 0.3156640857653365,
+      "macro_f1": 0.2819401444788442,
+      "roc_auc": 0.39090728608298586,
+      "sensitivity": 0.5217391304347826,
+      "specificity": 0.1095890410958904,
+      "confusion_matrix_tn_fp_fn_tp": [
+       8,
+       65,
+       33,
+       36
+      ]
+     },
+     "06": {
+      "epochs": 150,
+      "class_0": 75,
+      "class_1": 75,
+      "balanced_accuracy": 0.47333333333333333,
+      "macro_f1": 0.47330992488555046,
+      "roc_auc": 0.4535111111111111,
+      "sensitivity": 0.48,
+      "specificity": 0.4666666666666667,
+      "confusion_matrix_tn_fp_fn_tp": [
+       35,
+       40,
+       39,
+       36
+      ]
+     }
+    },
+    "subject_mean": {
+     "balanced_accuracy": 0.3944987095493349,
+     "macro_f1": 0.3776250346821973,
+     "roc_auc": 0.4222091985970485,
+     "sensitivity": 0.5008695652173913,
+     "specificity": 0.28812785388127854
+    },
+    "pooled": {
+     "epochs": 292,
+     "class_0": 148,
+     "class_1": 144,
+     "balanced_accuracy": 0.3952702702702703,
+     "macro_f1": 0.3877971642798763,
+     "roc_auc": 0.41539977477477474,
+     "sensitivity": 0.5,
+     "specificity": 0.2905405405405405,
+     "confusion_matrix_tn_fp_fn_tp": [
+      43,
+      105,
+      72,
+      72
+     ]
+    },
+    "prediction_rows": 292,
+    "label_mismatches": 0,
+    "checkpoint_replay": {
+     "epochs": 292,
+     "max_absolute_probability_error": 0.0,
+     "bitwise_identical": true,
+     "prediction_mismatches": 0
+    }
+   }
+  },
+  "verification": {
+   "passed": true,
+   "train_only_channel_scaling_verified": true,
+   "train_only_latent_scaling_verified": true,
+   "train_only_tangent_reference_verified": true,
+   "saved_metrics_recomputed_exactly": true,
+   "csv_predictions_match_saved_arrays": true,
+   "unique_model_epoch_pairs": 584,
+   "classical_logistic_parameters": 106,
+   "all_48_subjects_have_both_classes": true,
+   "artifact_hashes_verified": 16,
+   "test_subjects": [
+    "01",
+    "06"
+   ],
+   "training_subjects": [
+    "02",
+    "03",
+    "04",
+    "05",
+    "07",
+    "08"
+   ],
+   "source_sha": "f063f1ea4f01a2c310412f6c0fb7d7dc3c61e37c",
+   "source_dirty": false
+  },
+  "artifact_hashes_verified": 16,
+  "quantum_circuit": {
+   "device": "default.qubit",
+   "diff_method": "backprop",
+   "interface": "torch",
+   "wires": 6,
+   "num_gates": 42,
+   "depth": 17,
+   "gate_types": {
+    "RY": 18,
+    "RZ": 12,
+    "CNOT": 12
+   },
+   "observables": 6,
+   "trainable_circuit_angles": 24
+  },
+  "quantum_gradient_l1": 1.044661283493042,
+  "environment": {
+   "python": "3.13.18",
+   "libraries": {
+    "torch": "2.7.1+cpu",
+    "pennylane": "0.42.3",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "mne": "1.10.1"
+   },
+   "hardware": {
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.42",
+    "processor": "",
+    "device": "cpu",
+    "threads": 2
+   },
+   "quantum_backend": "default.qubit, statevector, shots=None"
+  },
+  "predeclaration_sha256": "4d24b5965eeb4226487dc3a34357e48dde248d330e41bd7f9467794b20d84bfd",
+  "bundle_sha256": "64f75555579ad1e0a9ed208bbe369c0fee590742648ffe9e3e24e292a10ce427"
+ },
+ "lock": [
+  {
+   "name": "annotated-types",
+   "version": "0.8.0"
+  },
+  {
+   "name": "anyio",
+   "version": "4.16.0"
+  },
+  {
+   "name": "appdirs",
+   "version": "1.4.4"
+  },
+  {
+   "name": "autograd",
+   "version": "1.9.1"
+  },
+  {
+   "name": "autoray",
+   "version": "0.7.2"
+  },
+  {
+   "name": "cachetools",
+   "version": "8.0.5"
+  },
+  {
+   "name": "certifi",
+   "version": "2026.11.20"
+  },
+  {
+   "name": "charset-normalizer",
+   "version": "3.5.3"
+  },
+  {
+   "name": "click",
+   "version": "8.5.1"
+  },
+  {
+   "name": "cloudpickle",
+   "version": "3.1.3"
+  },
+  {
+   "name": "contourpy",
+   "version": "1.4.0"
+  },
+  {
+   "name": "cycler",
+   "version": "0.12.1"
+  },
+  {
+   "name": "decorator",
+   "version": "5.3.2"
+  },
+  {
+   "name": "diastatic-malt",
+   "version": "2.15.3"
+  },
+  {
+   "name": "fastapi",
+   "version": "0.116.1"
+  },
+  {
+   "name": "filelock",
+   "version": "4.2.4"
+  },
+  {
+   "name": "fonttools",
+   "version": "4.69.1"
+  },
+  {
+   "name": "fsspec",
+   "version": "2026.9.0"
+  },
+  {
+   "name": "h11",
+   "version": "0.16.0"
+  },
+  {
+   "name": "httpcore",
+   "version": "1.0.9"
+  },
+  {
+   "name": "httpx",
+   "version": "0.28.1"
+  },
+  {
+   "name": "idna",
+   "version": "3.21"
+  },
+  {
+   "name": "iniconfig",
+   "version": "2.3.1"
+  },
+  {
+   "name": "Jinja2",
+   "version": "3.1.6"
+  },
+  {
+   "name": "joblib",
+   "version": "1.6.0"
+  },
+  {
+   "name": "kiwisolver",
+   "version": "1.5.1"
+  },
+  {
+   "name": "lazy-loader",
+   "version": "0.6"
+  },
+  {
+   "name": "MarkupSafe",
+   "version": "3.0.3"
+  },
+  {
+   "name": "matplotlib",
+   "version": "3.11.2"
+  },
+  {
+   "name": "mne",
+   "version": "1.10.1"
+  },
+  {
+   "name": "mpmath",
+   "version": "1.3.0"
+  },
+  {
+   "name": "networkx",
+   "version": "3.7"
+  },
+  {
+   "name": "numpy",
+   "version": "2.2.6"
+  },
+  {
+   "name": "packaging",
+   "version": "26.4"
+  },
+  {
+   "name": "pennylane",
+   "version": "0.42.3"
+  },
+  {
+   "name": "pennylane_lightning",
+   "version": "0.44.0"
+  },
+  {
+   "name": "pillow",
+   "version": "13.0.0"
+  },
+  {
+   "name": "platformdirs",
+   "version": "4.14.10"
+  },
+  {
+   "name": "pluggy",
+   "version": "1.7.0"
+  },
+  {
+   "name": "pooch",
+   "version": "1.9.0"
+  },
+  {
+   "name": "pydantic",
+   "version": "2.11.7"
+  },
+  {
+   "name": "pydantic_core",
+   "version": "2.33.2"
+  },
+  {
+   "name": "Pygments",
+   "version": "2.21.0"
+  },
+  {
+   "name": "pyparsing",
+   "version": "3.3.3"
+  },
+  {
+   "name": "pytest",
+   "version": "8.4.1"
+  },
+  {
+   "name": "python-dateutil",
+   "version": "4.0.0"
+  },
+  {
+   "name": "python-multipart",
+   "version": "0.0.20"
+  },
+  {
+   "name": "PyYAML",
+   "version": "6.0.2"
+  },
+  {
+   "name": "requests",
+   "version": "2.34.2"
+  },
+  {
+   "name": "rustworkx",
+   "version": "0.18.1"
+  },
+  {
+   "name": "scikit-learn",
+   "version": "1.6.1"
+  },
+  {
+   "name": "scipy",
+   "version": "1.15.3"
+  },
+  {
+   "name": "scipy-openblas32",
+   "version": "0.3.34.481.6"
+  },
+  {
+   "name": "setuptools",
+   "version": "78.1.0"
+  },
+  {
+   "name": "starlette",
+   "version": "0.47.3"
+  },
+  {
+   "name": "sympy",
+   "version": "1.14.0"
+  },
+  {
+   "name": "termcolor",
+   "version": "3.4.0"
+  },
+  {
+   "name": "threadpoolctl",
+   "version": "3.8.0"
+  },
+  {
+   "name": "tomlkit",
+   "version": "0.15.3"
+  },
+  {
+   "name": "torch",
+   "version": "2.7.1+cpu"
+  },
+  {
+   "name": "tqdm",
+   "version": "4.70.1"
+  },
+  {
+   "name": "typing-inspection",
+   "version": "0.4.5"
+  },
+  {
+   "name": "typing_extensions",
+   "version": "4.16.0"
+  },
+  {
+   "name": "tzdata",
+   "version": "2026.6"
+  },
+  {
+   "name": "urllib3",
+   "version": "2.8.0"
+  },
+  {
+   "name": "uvicorn",
+   "version": "0.35.0"
+  }
+ ]
+}

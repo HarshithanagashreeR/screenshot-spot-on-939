@@ -88,3 +88,27 @@ Read [methodological assumptions](docs/METHODOLOGY.md), [reproducibility instruc
 ## Source preservation
 
 All source lives in this repository and can be cloned. Local commits preserve work for the platform's configured Git synchronization. The agent cannot verify provider-side GitHub connection/sync status; inspect **Project settings → Git**. Do not include private EEG datasets or study artifacts in public Git history. No license grant is assumed: the project owner must select a license before public distribution.
+
+## Research website
+
+The dashboard at the repository root has one page per section: overview, dataset validation, model architectures, experiment setup, evaluation results, experiment history, reproducibility and documentation.
+
+It shows two kinds of data, always labelled:
+
+- **Archived record** — `src/data/research-records.json`, generated from saved artifacts (dataset manifest and hashes, the verified pilot review, the tracked configuration, parameter counts computed from the model classes, fold assignments from the project splitter). Rebuild it after new verified artifacts exist; it trains and evaluates nothing:
+
+  ```bash
+  PYTHONPATH=. python scripts/build_site_records.py \
+      --pilot-bundle /path/to/unzipped/QuantumMind_verified_pilot --archive /path/to/STEW_Dataset.zip
+  ```
+
+- **Live service** — status read from the Python research service when one is connected. The website cannot run Python itself. Start the service so that it accepts the site's address, then enter the service address in the site's service dialog (top right); the address is remembered and re-checked on each visit:
+
+  ```bash
+  QUANTUMMIND_ORIGINS=https://your-site-address \
+      python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+  ```
+
+  A service on another machine must be reachable over HTTPS; a service on the same computer can use `http://localhost:8000`.
+
+The site never starts training. The full study stays locked until the prerequisites listed on the Experiment setup page are met.

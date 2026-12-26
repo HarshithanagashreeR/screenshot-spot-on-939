@@ -20,5 +20,7 @@
 - [x] Record the user's plan amendments (three headline metrics; primary comparisons vs MLP-Adapter-44, Unentangled-VQC and RBF-SVM-TS; cohort handling; verification before retraining); documentation only.
 - [x] Strict ±150 sensitivity cohort skipped by the user (2026-12-26); only the 48-subject primary analysis remains. Statistical plan frozen.
 - [x] Re-verify before any retraining (2026-12-26): 98/98 stored dataset checksums match, 96 recordings present, uploaded archive hash unchanged; 60 Python tests pass covering the service API, the 44-parameter counts and quantum gradients. No training run.
+- [x] Complete the research website (2026-12-26): one page per section, archived record generated from saved artifacts, documentation viewer, exports, remembered and re-checked service connection, navy/green/white design; no training, protocol or model change.
+- [ ] Deploy the Python research service at an HTTPS address and connect it — needs the user's own server; the published site cannot run Python.
 - [ ] Predeclare and execute the training-only, 30-epoch adequacy check — waits for the settled plan; held-out subjects must remain untouched.
 - [ ] Execute the full STEW study — awaits review of the actual pilot, a predeclared subject-level statistical plan and separate full-training approval; persistent private execution storage is required, and original pretrained backbone reproduction also requires weights/provenance. Calibration studies remain excluded under approved k=0-only scope.

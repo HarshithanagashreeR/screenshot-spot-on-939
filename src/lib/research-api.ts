@@ -69,7 +69,7 @@ export const modelCatalog = [
     name: "EEGNet-EndToEnd",
     type: "Deep learning baseline",
     group: "neural",
-    parameters: "Computed",
+    parameters: "2,109",
     shared: "—",
     adaptive: "—",
     qubits: "—",
@@ -168,6 +168,17 @@ export interface ResearchConfig {
   learning_rate: number;
   calibration_k: number;
   models: string[];
+}
+
+export const SERVICE_URL_KEY = "quantummind.service-url";
+
+/** Why a browser cannot reach the service at this address, or null when nothing is known to block it. */
+export function connectionBlocker(serviceUrl: string, pageProtocol: string): string | null {
+  const url = new URL(serviceUrl);
+  const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+  if (pageProtocol === "https:" && url.protocol === "http:" && !local)
+    return "This page is served over HTTPS, so the browser blocks a plain HTTP service on another machine. Put the service behind HTTPS, or run it on this computer and use http://localhost:8000.";
+  return null;
 }
 
 export function validateServiceUrl(raw: string): string {
